@@ -42,8 +42,11 @@
  *      알약 높이 33→36px, 바 높이(--qs-h) 48→52px, 헤더 top 오프셋 동기화.
  *      서체는 오프라인에서도 뜨도록 Pretendard 서브셋(woff2·스위처 12자)을 저장소에 직접 두고
  *      프리캐시에 추가(외부 CDN 미사용).
+ * v27: 퀵 스위처에 4호 사이트 '🛒 쇼핑'(/shopping/) 추가 — 5개 알약이 390px 한 줄에 들어가도록
+ *      알약 글자 14.5→14px(영어 12.5→11.5px·Shop), '포켓몬 카드샵'→'포켓몬'(EN Cards)로 줄임.
+ *      라벨 글자(몬·쇼·핑)가 빠지지 않도록 Pretendard 서브셋 재생성.
  */
-const VERSION = 'v26';
+const VERSION = 'v27';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
