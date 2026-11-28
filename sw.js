@@ -38,8 +38,12 @@
  * v25: 퀵 스위처 확대(알약 높이 24→33px·글자 12→13px·좌우 여백 확대)와
  *      두 번째 알약 이름 변경('포켓몬' → '포켓몬 카드샵', EN 'Card Shops').
  *      바 높이(--qs-h) 35→48px에 맞춰 아래 고정 헤더의 top 오프셋도 같이 올림.
+ * v26: 퀵 스위처 서체를 Pretendard로 — 알약 글자 13→14.5px(영어 12.5px·한 줄 유지),
+ *      알약 높이 33→36px, 바 높이(--qs-h) 48→52px, 헤더 top 오프셋 동기화.
+ *      서체는 오프라인에서도 뜨도록 Pretendard 서브셋(woff2·스위처 12자)을 저장소에 직접 두고
+ *      프리캐시에 추가(외부 CDN 미사용).
  */
-const VERSION = 'v25';
+const VERSION = 'v26';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
@@ -48,7 +52,8 @@ const PRECACHE = [
   './clinics.json',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './fonts/pretendard-qs.woff2'
 ];
 
 self.addEventListener('install', (event) => {
