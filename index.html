@@ -627,21 +627,28 @@
     background:#fff1f1;border:1px solid #f0c7c7;color:#a51c1c;
     font-size:11.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;
   }
-  .coupang-links{display:grid;gap:8px}
+  .coupang-links{display:grid;gap:9px}
   .coupang-link{
-    display:flex;align-items:center;gap:10px;text-decoration:none;
-    border:1px solid var(--line);border-radius:12px;background:#fff;
-    padding:11px 12px;color:var(--ink);transition:background .14s,transform .06s;
+    display:flex;align-items:flex-start;gap:10px;text-decoration:none;
+    border:1px solid #f2e3e3;border-radius:14px;background:#fff;
+    padding:9px 10px;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.045);
+    transition:background .14s,transform .06s;
   }
   .coupang-link:active{background:#fbf7f7;transform:scale(.995)}
-  .coupang-link .cp-ico{
-    flex:0 0 auto;width:30px;height:30px;border-radius:9px;
-    background:#fff1f1;color:#c0272d;display:flex;align-items:center;justify-content:center;
+  .coupang-link:focus-visible{outline:2px solid #c0272d;outline-offset:1px}
+  .coupang-link .cp-thumb{
+    flex:0 0 auto;width:52px;height:52px;border-radius:12px;overflow:hidden;
+    background:#fff1f1;border:1px solid #f4dcdc;display:block;
   }
-  .coupang-link .cp-body{flex:1 1 auto;min-width:0}
-  .coupang-link .cp-name{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
-  .coupang-link .cp-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
-  .coupang-link .cp-arrow{flex:0 0 auto;color:#c0272d;font-size:15px;font-weight:700}
+  .coupang-link .cp-thumb svg{display:block;width:100%;height:100%}
+  .coupang-link .cp-body{flex:1 1 auto;min-width:0;display:block}
+  .coupang-link .cp-name{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .coupang-link .cp-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;font-weight:600;word-break:keep-all}
+  .coupang-link .cp-cta{
+    display:inline-flex;align-items:center;margin-top:7px;padding:4.5px 11px;border-radius:999px;
+    background:#c0272d;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    box-shadow:0 1px 2px rgba(192,39,45,.3);
+  }
   .coupang-foot{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
 
   /* 일본 방문 전 필수 준비 카드 (제휴: eSIM·공항열차·숙소 · KO/EN) */
@@ -652,23 +659,29 @@
     background:var(--brand-soft);border:1px solid #cfe6df;color:var(--brand-2);
     font-size:11.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;
   }
-  .aff-links{display:grid;gap:8px}
+  .aff-links{display:grid;gap:9px}
   .aff-link{
-    display:flex;align-items:center;gap:10px;text-decoration:none;
-    border:1px solid var(--line);border-radius:12px;background:#fff;
-    padding:11px 12px;color:var(--ink);transition:background .14s,transform .06s;
+    display:flex;align-items:flex-start;gap:10px;text-decoration:none;
+    border:1px solid #d9e9e4;border-radius:14px;background:#fff;
+    padding:9px 10px;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.045);
+    transition:background .14s,transform .06s;
   }
   .aff-link:active{background:#f7fdfb;transform:scale(.995)}
   .aff-link:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-  .aff-link .aff-ico{
-    flex:0 0 auto;width:30px;height:30px;border-radius:9px;
-    background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:15px;
+  .aff-link .aff-thumb{
+    flex:0 0 auto;width:52px;height:52px;border-radius:12px;overflow:hidden;
+    background:var(--brand-soft);border:1px solid #d9e9e4;display:block;
   }
-  .aff-link .aff-body{flex:1 1 auto;min-width:0}
-  .aff-link .aff-name{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
-  .aff-link .aff-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
-  .aff-link .aff-arrow{flex:0 0 auto;color:var(--brand);font-size:15px;font-weight:700}
-  .aff-foot{margin:9px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
+  .aff-link .aff-thumb svg{display:block;width:100%;height:100%}
+  .aff-link .aff-body{flex:1 1 auto;min-width:0;display:block}
+  .aff-link .aff-name{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .aff-link .aff-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;font-weight:600;word-break:keep-all}
+  .aff-link .aff-cta{
+    display:inline-flex;align-items:center;margin-top:7px;padding:4.5px 11px;border-radius:999px;
+    background:var(--brand);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    box-shadow:0 1px 2px rgba(15,118,110,.3);
+  }
+  .aff-foot{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
 
   /* 클리닉 첫 화면 → 반입 준비물 CTA (KO 전용) */
   .import-cta{
@@ -721,6 +734,86 @@
 </style>
 </head>
 <body>
+<svg class="aff-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="affGBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient>
+    <linearGradient id="affGAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fcd34d"/></linearGradient>
+    <linearGradient id="affGViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+    <linearGradient id="affGGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcfce7"/><stop offset="1" stop-color="#86efac"/></linearGradient>
+    <linearGradient id="affGIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+    <linearGradient id="affGTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ccfbf1"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+    <linearGradient id="affGWhisky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+  </defs>
+  <symbol id="affIcEsim" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="url(#affGBlue)"/>
+    <rect x="11" y="8" width="26" height="32" rx="5" fill="#1d4ed8"/>
+    <rect x="11" y="8" width="26" height="9" rx="4.4" fill="#3b82f6"/>
+    <rect x="16" y="21" width="9.5" height="8" rx="2" fill="#fbbf24"/>
+    <path d="M18.8 21v8M21.6 21v8M16 25h9.5" stroke="#d97706" stroke-width=".9" opacity=".75"/>
+    <text x="16" y="37" font-size="8.6" font-weight="800" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">5G</text>
+    <path d="M31.1 29.6a5.4 5.4 0 0 1 0 7.6" stroke="#bfdbfe" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+    <path d="M34.4 27.2a9 9 0 0 1 0 12.4" stroke="#93c5fd" stroke-width="1.9" fill="none" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="affIcTrain" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="#e0e7ff"/>
+    <rect x="6.5" y="33.4" width="35" height="2.6" rx="1.3" fill="#94a3b8"/>
+    <path d="M14 11.5h20a5.5 5.5 0 0 1 5.5 5.5v16.4H8.5V17A5.5 5.5 0 0 1 14 11.5z" fill="#1e293b"/>
+    <path d="M12 17.2h24v6.6H12z" fill="#7dd3fc"/>
+    <path d="M8.5 27.4h31v3H8.5z" fill="#e11d48"/>
+    <circle cx="15.6" cy="33" r="2.5" fill="#fbbf24"/>
+    <circle cx="32.4" cy="33" r="2.5" fill="#fbbf24"/>
+    <path d="M24 8.6v3" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="affIcHotel" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="url(#affGAmber)"/>
+    <rect x="13" y="8.5" width="22" height="31.5" rx="3" fill="#1e3a8a"/>
+    <rect x="13" y="8.5" width="22" height="5" rx="2.4" fill="#dc2626"/>
+    <g fill="#fde68a">
+      <rect x="16.6" y="18" width="4.3" height="3.7" rx=".9"/>
+      <rect x="21.9" y="18" width="4.3" height="3.7" rx=".9"/>
+      <rect x="27.2" y="18" width="4.3" height="3.7" rx=".9"/>
+      <rect x="16.6" y="24.2" width="4.3" height="3.7" rx=".9"/>
+      <rect x="21.9" y="24.2" width="4.3" height="3.7" rx=".9"/>
+      <rect x="27.2" y="24.2" width="4.3" height="3.7" rx=".9"/>
+      <rect x="16.6" y="30.4" width="4.3" height="3.7" rx=".9"/>
+      <rect x="27.2" y="30.4" width="4.3" height="3.7" rx=".9"/>
+    </g>
+    <rect x="21.4" y="30.4" width="5.2" height="9.6" rx="1.5" fill="#fbbf24"/>
+  </symbol>
+  <symbol id="affIcColdPack" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="url(#affGIce)"/>
+    <rect x="10" y="9" width="28" height="31" rx="4.6" fill="#0284c7"/>
+    <rect x="10" y="9" width="28" height="7.2" rx="3.6" fill="#7dd3fc"/>
+    <path d="M24 21v13M18.4 24.3 29.6 30.7M29.6 24.3 18.4 30.7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M21 21.6 24 24l3-2.4" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".9"/>
+  </symbol>
+  <symbol id="affIcIcePack" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="#cffafe"/>
+    <rect x="8" y="11.5" width="32" height="26" rx="5" fill="#38bdf8"/>
+    <rect x="8" y="11.5" width="32" height="26" rx="5" fill="none" stroke="#0284c7" stroke-width="1.3" opacity=".45"/>
+    <g fill="#e0f2fe">
+      <rect x="12.6" y="16.4" width="8.4" height="8.4" rx="2"/>
+      <rect x="24" y="16.4" width="8.4" height="8.4" rx="2"/>
+      <rect x="18.3" y="25.4" width="8.4" height="8.4" rx="2"/>
+    </g>
+    <g fill="#ffffff" opacity=".85">
+      <rect x="14.2" y="18" width="3.2" height="3.2" rx="1"/>
+      <rect x="25.6" y="18" width="3.2" height="3.2" rx="1"/>
+      <rect x="19.9" y="27" width="3.2" height="3.2" rx="1"/>
+    </g>
+  </symbol>
+  <symbol id="affIcColdPouch" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="url(#affGTeal)"/>
+    <path d="M12 14h24a2 2 0 0 1 2 2v19a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V16a2 2 0 0 1 2-2z" fill="#0f766e"/>
+    <path d="M9.6 14h28.8" stroke="#5eead4" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M10.4 19.6h27.2" stroke="#14b8a6" stroke-width="1.6" stroke-dasharray="2.4 2.2"/>
+    <rect x="17.2" y="24.4" width="4.2" height="11" rx="2.1" fill="#f8fafc"/>
+    <rect x="21.2" y="22" width="4.2" height="6" rx="1.7" fill="#fbbf24"/>
+    <rect x="25.6" y="24.4" width="4.2" height="11" rx="2.1" fill="#f8fafc"/>
+    <rect x="29.6" y="22" width="4.2" height="6" rx="1.7" fill="#fbbf24"/>
+  </symbol>
+</svg>
+
 <div class="shell">
   <nav class="qs-bar" aria-label="jpsave.com 사이트 이동" data-en-aria="jpsave.com site switcher">
     <div class="qs-row">
@@ -1171,28 +1264,28 @@
         <p class="aff-notice" data-lang-only="en" hidden>Affiliate links · supports this free guide at no extra cost</p>
         <div class="aff-links">
           <a class="aff-link" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="aff-ico" aria-hidden="true">📶</span>
+            <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
             <span class="aff-body">
               <span class="aff-name" data-en="Japan eSIM (Usimsa)">유심사 일본 eSIM</span>
-              <span class="aff-sub" data-en="Data for maps and train directions on the go">현지 데이터·구글맵 길찾기용 eSIM</span>
+              <span class="aff-sub" data-en="Skip airport lines · 1-min QR setup">공항 유심보다 간편 · 출국 전 1분 QR 개통</span>
+              <span class="aff-cta" data-en="View deal →">혜택 보기 →</span>
             </span>
-            <span class="aff-arrow" aria-hidden="true">→</span>
           </a>
           <a class="aff-link" href="https://3ha.in/r/973265" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="aff-ico" aria-hidden="true">🚄</span>
+            <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
             <span class="aff-body">
               <span class="aff-name" data-en="Keisei Skyliner">게이세이 스카이라이너</span>
-              <span class="aff-sub" data-en="Narita Airport ↔ Ueno · Akihabara airport express">나리타공항 ↔ 우에노·아키하바라 공항특급</span>
+              <span class="aff-sub" data-en="Narita → Ueno 41 min · QR boarding">나리타 → 우에노 41분 직통 · QR 바로 탑승</span>
+              <span class="aff-cta" data-en="View deal →">혜택 보기 →</span>
             </span>
-            <span class="aff-arrow" aria-hidden="true">→</span>
           </a>
           <a class="aff-link" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="aff-ico" aria-hidden="true">🏨</span>
+            <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
             <span class="aff-body">
               <span class="aff-name" data-en="APA Hotel Shinjuku Kabukicho Tower">APA 호텔 신주쿠 가부키초 타워</span>
-              <span class="aff-sub" data-en="Shinjuku base hotel (Agoda)">신주쿠 도심 거점 숙소 (아고다)</span>
+              <span class="aff-sub" data-en="Central Shinjuku · 3 min walk to Donki">가부키초 중심 · 돈키·식당 도보 3분</span>
+              <span class="aff-cta" data-en="View deal →">혜택 보기 →</span>
             </span>
-            <span class="aff-arrow" aria-hidden="true">→</span>
           </a>
         </div>
         <p class="aff-foot" data-lang-only="ko">링크를 통해 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.</p>
@@ -1204,28 +1297,28 @@
         <p class="coupang-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         <div class="coupang-links">
           <a class="coupang-link" href="https://link.coupang.com/a/iUFWlUrZF6" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="cp-ico" aria-hidden="true">🧊</span>
+            <span class="cp-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcColdPack"/></svg></span>
             <span class="cp-body">
               <span class="cp-name">보냉팩</span>
-              <span class="cp-sub">기내 반입용 보냉팩 확인하기</span>
+              <span class="cp-sub">기내 반입용 보냉팩 확인하기 · 100g 이하 낱개 분리</span>
+              <span class="cp-cta">쿠팡에서 보기 →</span>
             </span>
-            <span class="cp-arrow" aria-hidden="true">→</span>
           </a>
           <a class="coupang-link" href="https://link.coupang.com/a/iUGf88QEwe" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="cp-ico" aria-hidden="true">❄️</span>
+            <span class="cp-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcIcePack"/></svg></span>
             <span class="cp-body">
               <span class="cp-name">아이스팩</span>
               <span class="cp-sub">개당 100g 이하 규격 확인 후 선택</span>
+              <span class="cp-cta">쿠팡에서 보기 →</span>
             </span>
-            <span class="cp-arrow" aria-hidden="true">→</span>
           </a>
           <a class="coupang-link" href="https://link.coupang.com/a/iUGi5q4pR6" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="cp-ico" aria-hidden="true">🎒</span>
+            <span class="cp-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcColdPouch"/></svg></span>
             <span class="cp-body">
               <span class="cp-name">보냉파우치</span>
-              <span class="cp-sub">냉장 펜 휴대용 파우치 확인하기</span>
+              <span class="cp-sub">냉장 펜 휴대용 파우치 확인하기 · 기내 보냉 3펜 수납</span>
+              <span class="cp-cta">쿠팡에서 보기 →</span>
             </span>
-            <span class="cp-arrow" aria-hidden="true">→</span>
           </a>
         </div>
         <p class="coupang-foot">구매 전에 항공사·공항의 액체·젤류 규정(개당 100g 이하, 1L 투명 지퍼백)을 먼저 확인하세요. 상품의 브랜드·용량·구성은 링크의 판매 페이지에서 직접 확인하세요.</p>

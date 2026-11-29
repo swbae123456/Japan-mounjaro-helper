@@ -47,8 +47,10 @@
  * v29: 중간 탭 알약 좌우 여백 13px — 390px에서 5탭이 잘리지 않게
  *      알약 글자 14.5→14px(영어 12.5→11.5px·Shop), '포켓몬 카드샵'→'포켓몬'(EN Cards)로 줄임.
  *      라벨 글자(몬·쇼·핑)가 빠지지 않도록 Pretendard 서브셋 재생성.
+ * v30: 제휴 카드(제휴·쿠팡)에 52px 썸네일(SVG 미니 카드·로이히 사진)과 한 줄 혜택 문구,
+ *      채운 CTA 알약(혜택 보기·쿠팡에서 보기)을 넣어 눈에 띄고 탭하기 쉽게.
  */
-const VERSION = 'v29';
+const VERSION = 'v30';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
