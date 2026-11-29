@@ -646,8 +646,8 @@
   .coupang-link .cp-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;font-weight:600;word-break:keep-all}
   .coupang-link .cp-cta{
     display:inline-flex;align-items:center;margin-top:7px;padding:4.5px 11px;border-radius:999px;
-    background:#c0272d;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
-    box-shadow:0 1px 2px rgba(192,39,45,.3);
+    background:#ea580c;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    box-shadow:0 1px 2px rgba(234,88,12,.32);
   }
   .coupang-foot{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
 
@@ -678,8 +678,8 @@
   .aff-link .aff-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;font-weight:600;word-break:keep-all}
   .aff-link .aff-cta{
     display:inline-flex;align-items:center;margin-top:7px;padding:4.5px 11px;border-radius:999px;
-    background:var(--brand);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
-    box-shadow:0 1px 2px rgba(15,118,110,.3);
+    background:#ea580c;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    box-shadow:0 1px 2px rgba(234,88,12,.32);
   }
   .aff-foot{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
 
@@ -696,24 +696,27 @@
   .import-cta:active{transform:scale(.995)}
   .import-cta:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 
-  /* 클리닉 첫 화면 → 반입 탭 제휴 카드 슬림 카드 배너 (KO/EN 공통, 썸네일 3개 + 두 줄 + 혜택 보기) */
-  .aff-slim-cta{
-    display:flex;align-items:center;gap:9px;width:100%;margin:0 0 12px;padding:8px 10px;
-    border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
-    font-family:var(--font);text-align:left;cursor:pointer;text-decoration:none;
-    box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 16px -12px rgba(15,23,42,.3);
-    transition:transform .06s,box-shadow .14s;
+  /* 클리닉 첫 화면 → 제휴 1탭 직행 바 (KO/EN 공통, eSIM·스카이라이너·숙소 버튼 3개 + 1줄 고지) */
+  .aff-bar{
+    display:block;margin:0 0 12px;padding:6px 6px 5px;
+    border:1px solid var(--line);border-radius:14px;background:#fff;
+    box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 20px -14px rgba(15,23,42,.35);
   }
-  .aff-slim-cta:active{transform:scale(.995);box-shadow:0 1px 2px rgba(15,23,42,.05)}
-  .aff-slim-cta:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-  .aff-slim-cta .as-thumbs{display:flex;flex:0 0 auto;align-items:center}
-  .aff-slim-cta .as-th{position:relative;display:block;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(15,23,42,.2)}
-  .aff-slim-cta .as-th+.as-th{margin-left:-9px}
-  .aff-slim-cta .as-th svg{display:block;width:100%;height:100%}
-  .aff-slim-cta .as-copy{flex:1 1 auto;min-width:0;display:block}
-  .aff-slim-cta .as-title{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .aff-slim-cta .as-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .aff-slim-cta .as-cta{flex:0 0 auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(15,118,110,.32)}
+  .aff-bar .ab-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .aff-bar .ab-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:0;height:34px;padding:0 6px;border-radius:10px;
+    background:#ea580c;color:#fff;text-decoration:none;
+    font-family:var(--font);font-size:11px;font-weight:800;letter-spacing:-.03em;line-height:1;
+    white-space:nowrap;box-shadow:0 1px 2px rgba(234,88,12,.3);
+    transition:background .14s,transform .06s;
+  }
+  .aff-bar .ab-btn:active{background:#c2410c;transform:scale(.98)}
+  .aff-bar .ab-btn:focus-visible{outline:2px solid #7c2d12;outline-offset:1px}
+  .aff-bar .ab-ic{flex:0 0 auto;display:block;width:15px;height:15px;border-radius:4px;overflow:hidden;background:#fff}
+  .aff-bar .ab-ic svg{display:block;width:100%;height:100%}
+  .aff-bar .ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
   /* jpsave.com 다른 도우미 크로스링크 배너(본문 맨 아래·하단 탭바 위, 흐름 안에 놓임) */
   .cross-banner{
@@ -830,17 +833,17 @@
       <a class="qs-pill" href="https://jpsave.com/" data-qs-href="https://jpsave.com/">
         <span class="qs-ico" aria-hidden="true">🏠</span><span class="qs-lbl" data-en="Home">홈</span>
       </a>
+      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
+        <span class="qs-ico" aria-hidden="true">🛒</span><span class="qs-lbl" data-en="Shop">쇼핑</span>
+      </a>
       <span class="qs-pill is-active" aria-current="page">
         <span class="qs-ico" aria-hidden="true">💉</span><span class="qs-lbl" data-en="Mounjaro">마운자로</span>
       </span>
-      <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/">
-        <span class="qs-ico" aria-hidden="true">🃏</span><span class="qs-lbl" data-en="Cards">포켓몬</span>
-      </a>
       <a class="qs-pill" href="https://jpsave.com/whisky/" data-qs-href="https://jpsave.com/whisky/">
         <span class="qs-ico" aria-hidden="true">🥃</span><span class="qs-lbl" data-en="Whisky">위스키</span>
       </a>
-      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
-        <span class="qs-ico" aria-hidden="true">🛒</span><span class="qs-lbl" data-en="Shop">쇼핑</span>
+      <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/">
+        <span class="qs-ico" aria-hidden="true">🃏</span><span class="qs-lbl" data-en="Cards">포켓몬</span>
       </a>
     </div>
   </nav>
@@ -958,18 +961,20 @@
         <span class="import-cta-sub">(보냉팩·아이스팩·보냉파우치) →</span>
       </button>
 
-      <button type="button" class="aff-slim-cta" id="affPrepCta">
-        <span class="as-thumbs" aria-hidden="true">
-          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
-          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
-          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
-        </span>
-        <span class="as-copy">
-          <span class="as-title" data-en="Pre-trip 3 essentials · Deals">출국 전 필수 3종 · 할인 예약</span>
-          <span class="as-sub" data-en="eSIM · Skyliner · Shinjuku Hotel">eSIM · 스카이라이너 · 신주쿠 숙소</span>
-        </span>
-        <span class="as-cta" data-en="View deals →">혜택 보기 →</span>
-      </button>
+      <div class="aff-bar" id="affPrepCta">
+        <div class="ab-row">
+          <a class="ab-btn" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span><span class="ab-lb" data-en="eSIM">eSIM 할인</span>
+          </a>
+          <a class="ab-btn" href="https://3ha.in/r/973265" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span><span class="ab-lb" data-en="Skyliner">스카이라이너</span>
+          </a>
+          <a class="ab-btn" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span><span class="ab-lb" data-en="Hotel">신주쿠 숙소</span>
+          </a>
+        </div>
+        <p class="ab-note" data-en="Affiliate links · we earn a commission">제휴 링크 · 예약 시 수수료를 받습니다</p>
+      </div>
 
       <div id="clinicList" class="clinic-list"></div>
 
@@ -2957,16 +2962,7 @@
       if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go); else setTimeout(go, 0);
     });
 
-    // 클리닉 첫 화면 제휴 슬림 배너 → 반입 탭 전환 후 제휴 카드로 이동 (KO/EN 공통)
-    if ($('affPrepCta')) $('affPrepCta').addEventListener('click', function () {
-      switchTab('import');
-      var affCard = $('affPrepCard');
-      if (!affCard || !affCard.scrollIntoView) return;
-      var goAff = function () {
-        try { affCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { affCard.scrollIntoView(); }
-      };
-      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(goAff); else setTimeout(goAff, 0);
-    });
+    // 클리닉 첫 화면 제휴 직행 버튼은 3ha.in으로 바로 이동한다(제자리 이동 핸들러 없음)
 
     // compliance modal
     var modal = $('complianceModal');
