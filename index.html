@@ -696,15 +696,24 @@
   .import-cta:active{transform:scale(.995)}
   .import-cta:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 
-  /* 클리닉 첫 화면 → 반입 탭 제휴 카드 슬림 점프 배너 (KO/EN 공통, 한 줄) */
+  /* 클리닉 첫 화면 → 반입 탭 제휴 카드 슬림 카드 배너 (KO/EN 공통, 썸네일 3개 + 두 줄 + 혜택 보기) */
   .aff-slim-cta{
-    display:block;width:100%;margin:0 0 12px;padding:9px 11px;
-    border-radius:11px;border:1px dashed #bfe0d7;background:#f8fdfb;color:#0d6a63;
-    font-family:var(--font);font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;
-    text-align:left;cursor:pointer;transition:background .14s,transform .06s;
+    display:flex;align-items:center;gap:9px;width:100%;margin:0 0 12px;padding:8px 10px;
+    border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+    font-family:var(--font);text-align:left;cursor:pointer;text-decoration:none;
+    box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 16px -12px rgba(15,23,42,.3);
+    transition:transform .06s,box-shadow .14s;
   }
-  .aff-slim-cta:active{background:#eefaf6;transform:scale(.995)}
+  .aff-slim-cta:active{transform:scale(.995);box-shadow:0 1px 2px rgba(15,23,42,.05)}
   .aff-slim-cta:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .aff-slim-cta .as-thumbs{display:flex;flex:0 0 auto;align-items:center}
+  .aff-slim-cta .as-th{position:relative;display:block;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+  .aff-slim-cta .as-th+.as-th{margin-left:-9px}
+  .aff-slim-cta .as-th svg{display:block;width:100%;height:100%}
+  .aff-slim-cta .as-copy{flex:1 1 auto;min-width:0;display:block}
+  .aff-slim-cta .as-title{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim-cta .as-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim-cta .as-cta{flex:0 0 auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(15,118,110,.32)}
 
   /* jpsave.com 다른 도우미 크로스링크 배너(본문 맨 아래·하단 탭바 위, 흐름 안에 놓임) */
   .cross-banner{
@@ -949,7 +958,18 @@
         <span class="import-cta-sub">(보냉팩·아이스팩·보냉파우치) →</span>
       </button>
 
-      <button type="button" class="aff-slim-cta" id="affPrepCta" data-en="🧳 Japan trip essentials (eSIM · Skyliner · Shinjuku stay) · affiliate →">🧳 일본 출발 전 필수 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →</button>
+      <button type="button" class="aff-slim-cta" id="affPrepCta">
+        <span class="as-thumbs" aria-hidden="true">
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
+        </span>
+        <span class="as-copy">
+          <span class="as-title" data-en="Pre-trip 3 essentials · Deals">출국 전 필수 3종 · 할인 예약</span>
+          <span class="as-sub" data-en="eSIM · Skyliner · Shinjuku Hotel">eSIM · 스카이라이너 · 신주쿠 숙소</span>
+        </span>
+        <span class="as-cta" data-en="View deals →">혜택 보기 →</span>
+      </button>
 
       <div id="clinicList" class="clinic-list"></div>
 
