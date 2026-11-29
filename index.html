@@ -575,6 +575,25 @@
   .tab.is-active svg{stroke-width:2}
   .tab:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 
+  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
+  .mid-tabs{
+    position:relative;display:flex;gap:8px;
+    padding:4px 14px 0;margin-top:2px;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  }
+  .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    height:40px;padding:0 15px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .mid-tab:active{transform:scale(.985)}
+  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
+  .mid-tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
   /* modal */
   .modal{
     position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);
@@ -757,6 +776,14 @@
       </span>
     </div>
   </header>
+
+  <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴" data-en-aria="Main menu">
+    <button class="mid-tab is-active" type="button" role="tab" data-tab="clinics" aria-selected="true" aria-controls="panel-clinics"><span data-en="Clinics">클리닉</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="booking" aria-selected="false" aria-controls="panel-booking"><span data-en="Booking">예약</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="cost" aria-selected="false" aria-controls="panel-cost"><span data-en="Cost">계산기</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="import" aria-selected="false" aria-controls="panel-import"><span data-en="Packing">반입</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="faq" aria-selected="false" aria-controls="panel-faq"><span data-en="FAQ">실전팁</span></button>
+  </nav>
 
   <main>
     <!-- ============ TAB 1: 클리닉 / Clinics ============ -->
@@ -2380,6 +2407,26 @@
     renderClinics();
   }
 
+  function syncMidTabs(tab) {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.querySelectorAll) return;
+    var tabs = wrap.querySelectorAll('.mid-tab');
+    if (!tabs || !tabs.length) return;
+    var act = null;
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) act = tabs[i];
+    }
+    if (!act) return;
+    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
+    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
+    wrap.scrollLeft = left;
+  }
+
   function switchTab(tab) {
     state.tab = tab;
     var panels = ['clinics', 'booking', 'cost', 'import', 'faq'];
@@ -2392,6 +2439,7 @@
         btn.setAttribute('aria-selected', p === tab ? 'true' : 'false');
       }
     });
+    syncMidTabs(tab);
     try { window.scrollTo(0, 0); } catch (e) {}
     if (tab === 'import') updateChecklistUI();
   }
@@ -2768,6 +2816,13 @@
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener('click', function () {
+        switchTab(this.getAttribute('data-tab'));
+      });
+    }
+    // 중간 큰 탭(헤더 아래 알약) — 하단 탭과 같은 switchTab을 쓰므로 상태가 함께 바뀐다
+    var midTabs = document.querySelectorAll('.mid-tab');
+    for (var mi = 0; mi < midTabs.length; mi++) {
+      midTabs[mi].addEventListener('click', function () {
         switchTab(this.getAttribute('data-tab'));
       });
     }
