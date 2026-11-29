@@ -44,10 +44,11 @@
  *      프리캐시에 추가(외부 CDN 미사용).
  * v27: 퀵 스위처에 4호 사이트 '🛒 쇼핑'(/shopping/) 추가 — 5개 알약이 390px 한 줄에 들어가도록
  * v28: 헤더 아래 '중간 큰 탭' 알약 줄(.mid-tabs) 추가 — 하단 5탭과 양방향 동기화, 활성 알약 자동 가운데 정렬
+ * v29: 중간 탭 알약 좌우 여백 13px — 390px에서 5탭이 잘리지 않게
  *      알약 글자 14.5→14px(영어 12.5→11.5px·Shop), '포켓몬 카드샵'→'포켓몬'(EN Cards)로 줄임.
  *      라벨 글자(몬·쇼·핑)가 빠지지 않도록 Pretendard 서브셋 재생성.
  */
-const VERSION = 'v28';
+const VERSION = 'v29';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
