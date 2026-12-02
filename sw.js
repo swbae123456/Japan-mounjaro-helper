@@ -57,8 +57,10 @@
  *      버튼 3개가 각각 3ha.in 제휴 페이지로 바로 열리고(반입 탭 전환·카드 스크롤 없음),
  *      카드 아래 한 줄 제휴 고지. 퀵 스위처 순서는 홈·쇼핑·마운자로·위스키·포켓몬,
  *      제휴 CTA(제휴·쿠팡)는 사이트 색과 구분되는 주황(#ea580c)으로 통일.
+ * v33: 애드센스 심사 대비 — 하단 푸터에 '개인정보처리방침 · 면책고지'(/privacy/) 링크 추가
+ *      (jpsave.com 공통 정책 페이지, KO/EN).
  */
-const VERSION = 'v32';
+const VERSION = 'v33';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
