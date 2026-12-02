@@ -64,13 +64,18 @@
  * v35: 영어 전용 주소 /Japan-mounjaro-helper/en/ 추가 — 같은 앱 셸을 영어로 미리 렌더링한
  *      정적 페이지. 서비스 워커는 /en/ 이동을 셸(index.html)로 덮어쓰지 않고 따로 캐시하며,
  *      오프라인 폴백도 영어 이동이면 en/index.html로 받는다.
+ * v36: 검색·공유 유입 개선 — 영어 <title>을 60자 이내로 줄이고(구글 잘림 방지),
+ *      페이지별 1200×630 소셜 카드(og:image/twitter:image, summary_large_image)로 교체,
+ *      중간 탭이 화면보다 길 때만 보이는 스크롤 안내(가장자리 페이드 + 화살표),
+ *      페이지 끝 '다음에 도움되는 도구' 3장 크로스 링크 추가.
  */
-const VERSION = 'v35';
+const VERSION = 'v36';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
   './',
   './index.html',
+  './en/index.html',
   './clinics.json',
   './manifest.json',
   './icon-192.png',

@@ -40,11 +40,11 @@ PAGES = [
         'ko': 'index.html',
         'base': 'Japan-mounjaro-helper',
         'slug': 'en',
-        'title': 'Japan Mounjaro Clinics Compared — Import, Tsushima Pickup & Booking Guide',
+        'title': 'Japan Mounjaro Clinics — Prices, Import, Booking',
         'desc': ('Self-pay mounjaro prices published by 11 clinics in Tokyo, Osaka, Fukuoka, Nagoya and '
                  'Sapporo, with consultation fees and booking routes, plus the 100 g ice-pack rule for '
                  'carry-on, the US$800 duty-free allowance, Tsushima pickup and KireiPass booking notes.'),
-        'og_title': 'Japan Mounjaro Clinics Compared — prices, import & Tsushima pickup',
+        'og_title': 'Japan Mounjaro Clinics — 11 clinics, prices, import',
         'og_desc': ('Published self-pay prices from 11 clinics in Japan, the carry-on ice-pack rule, the '
                     'US$800 allowance and Tsushima pickup. Information only — no clinic referrals.'),
         'tw_title': 'Japan Mounjaro Clinics Compared — prices & import guide',
@@ -57,8 +57,8 @@ PAGES = [
                      'Sapporo, with consultation fees and booking routes, plus carry-on, duty-free and '
                      'Tsushima pickup preparation. Not a clinic broker, booking agent or medicine advert.'),
         'app_category': 'HealthApplication',
-        'og_image': '/Japan-mounjaro-helper/icon-512.png',
-        'og_image_alt': 'Japan Mounjaro Visit Helper app icon',
+        'og_image': '/Japan-mounjaro-helper/img/og/mounjaro-en.png',
+        'og_image_alt': 'Japan Mounjaro Clinics — 11 clinics compared, prices and import',
         'faq': 'jmh',
         'ready': "document.querySelectorAll('#faqList details').length > 5",
     },
@@ -168,10 +168,10 @@ def en_head(cfg) -> str:
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:image" content="{img_url}">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{cfg['og_image_alt']}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{cfg['tw_title']}">
 <meta name="twitter:description" content="{cfg['tw_desc']}">
 <meta name="twitter:image" content="{img_url}">
