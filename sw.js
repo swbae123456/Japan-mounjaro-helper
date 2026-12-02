@@ -68,8 +68,10 @@
  *      페이지별 1200×630 소셜 카드(og:image/twitter:image, summary_large_image)로 교체,
  *      중간 탭이 화면보다 길 때만 보이는 스크롤 안내(가장자리 페이드 + 화살표),
  *      페이지 끝 '다음에 도움되는 도구' 3장 크로스 링크 추가.
+ * v37: 메타 설명을 검색 스니펫 길이(영 142자·한 74자)로 줄이고, 지역 칩 줄이
+ *      화면보다 길 때만 가장자리 페이드를 넣어 잘린 글자가 어색하지 않게.
  */
-const VERSION = 'v36';
+const VERSION = 'v37';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [

@@ -41,9 +41,8 @@ PAGES = [
         'base': 'Japan-mounjaro-helper',
         'slug': 'en',
         'title': 'Japan Mounjaro Clinics — Prices, Import, Booking',
-        'desc': ('Self-pay mounjaro prices published by 11 clinics in Tokyo, Osaka, Fukuoka, Nagoya and '
-                 'Sapporo, with consultation fees and booking routes, plus the 100 g ice-pack rule for '
-                 'carry-on, the US$800 duty-free allowance, Tsushima pickup and KireiPass booking notes.'),
+        'desc': ('Mounjaro prices from 11 clinics in Japan, booking routes, the 100 g ice-pack rule, '
+                 'the US$800 allowance and Tsushima pickup. Information only.'),
         'og_title': 'Japan Mounjaro Clinics — 11 clinics, prices, import',
         'og_desc': ('Published self-pay prices from 11 clinics in Japan, the carry-on ice-pack rule, the '
                     'US$800 allowance and Tsushima pickup. Information only — no clinic referrals.'),

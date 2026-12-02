@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japan Mounjaro Clinics — Prices, Import, Booking</title>
-<meta name="description" content="Self-pay mounjaro prices published by 11 clinics in Tokyo, Osaka, Fukuoka, Nagoya and Sapporo, with consultation fees and booking routes, plus the 100 g ice-pack rule for carry-on, the US$800 duty-free allowance, Tsushima pickup and KireiPass booking notes.">
+<meta name="description" content="Mounjaro prices from 11 clinics in Japan, booking routes, the 100 g ice-pack rule, the US$800 allowance and Tsushima pickup. Information only.">
 <link rel="canonical" href="https://jpsave.com/Japan-mounjaro-helper/en/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/Japan-mounjaro-helper/">
 <link rel="alternate" hreflang="en" href="https://jpsave.com/Japan-mounjaro-helper/en/">
@@ -762,6 +762,10 @@
   .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
   /* jpsave.com 다른 도우미 크로스링크 배너(본문 맨 아래·하단 탭바 위, 흐름 안에 놓임) */
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -976,7 +980,7 @@
 
       <p class="panel-note" data-en-html="Only the address, hours and prices each clinic publishes on its own official page. Prices reflect a &lt;strong&gt;2026-11 check&lt;/strong&gt;; confirm current terms on the official page before booking.">Only the address, hours and prices each clinic publishes on its own official page. Prices reflect a <strong>2026-11 check</strong>; confirm current terms on the official page before booking.</p>
 
-      <div class="chips" id="regionChips" role="group" aria-label="Region filter" data-en-aria="Region filter">
+      <div class="chips can-r" id="regionChips" role="group" aria-label="Region filter" data-en-aria="Region filter">
         <button class="chip is-active" data-region-key="all" data-en="All" aria-pressed="true">All</button>
         <button class="chip" data-region-key="tokyo" data-en="Tokyo" aria-pressed="false">Tokyo</button>
         <button class="chip" data-region-key="osaka" data-en="Osaka" aria-pressed="false">Osaka</button>
@@ -2710,6 +2714,26 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     window.addEventListener('load', updateMidFade);
     setTimeout(updateMidFade, 80);
     setTimeout(updateMidFade, 600);
+  })();
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
   function syncMidTabs(tab) {

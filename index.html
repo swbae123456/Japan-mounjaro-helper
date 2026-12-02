@@ -28,7 +28,7 @@
 <!-- /lang-router -->
 <meta name="theme-color" content="#0f766e">
 <meta name="color-scheme" content="light">
-<meta name="description" content="도쿄·오사카·후쿠오카·나고야·삿포로 마운자로 클리닉 11곳의 공개가·진찰료·예약 경로를 비교하고, 기내 보냉팩 100g 규칙·800달러 면세 합산·대마도 수령·키레이패스 예약까지 방문 준비를 정리했습니다. 알선·예약 대행이 아닙니다.">
+<meta name="description" content="일본 마운자로 클리닉 11곳의 공개가·진찰료·예약 경로, 기내 반입 100g 규칙·800달러 면세·대마도 수령 준비까지 정리했습니다.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="992fe1d474c63472ef3f0ee8414281c0d81fe2ba" />
 <meta name="mobile-web-app-capable" content="yes">
@@ -758,6 +758,10 @@
   .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
   /* jpsave.com 다른 도우미 크로스링크 배너(본문 맨 아래·하단 탭바 위, 흐름 안에 놓임) */
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -2704,6 +2708,26 @@
     window.addEventListener('load', updateMidFade);
     setTimeout(updateMidFade, 80);
     setTimeout(updateMidFade, 600);
+  })();
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
   function syncMidTabs(tab) {
