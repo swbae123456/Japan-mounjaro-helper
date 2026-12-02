@@ -1964,7 +1964,7 @@
   function L(ko, en) { return LANG === 'en' ? en : ko; }
   function txt(v) { return (v && typeof v === 'object') ? (v[LANG] || v.ko || '') : (v || ''); }
 
-  /* URL의 ?lang=en / ?lang=ko — 공유 링크가 저장된 선택보다 우선. 없거나 모르는 값이면 null */
+  /* URL의 ?lang=en / ?lang=ko — 옛 공유 링크 호환용. 없거나 모르는 값이면 null */
   function queryLang() {
     var search = '';
     try {
@@ -2173,7 +2173,7 @@
       var want = blocks[i].getAttribute('data-lang-only');
       blocks[i].hidden = (want !== lang);
     }
-    // 상단 퀵 스위처: 영어 화면에서 넘어갈 때도 ?lang=en 을 이어 간다
+    // 상단 퀵 스위처: 영어 화면에서는 각 사이트의 /en/ 주소로 보낸다
     var qsLinks = document.querySelectorAll('[data-qs-href]');
     for (i = 0; i < qsLinks.length; i++) {
       var qsBase = qsLinks[i].getAttribute('data-qs-href');
