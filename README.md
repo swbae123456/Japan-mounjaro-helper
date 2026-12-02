@@ -4,7 +4,7 @@
 
 화면은 **2026-11 리뉴얼 디자인(jmh-v32)** 기준입니다. 맨 위 **상단 고정 퀵 스위처(🏠 홈·🛒 쇼핑·💉 마운자로·🥃 위스키·🃏 포켓몬)**, 그 아래 상단 고정 헤더(로고·제목·언어 전환·방문자 배지), **공개가 요약 히어로**(2.5mg·5mg 공개 최소가, 언어 안내 지원 기관 수를 데이터에서 실시간 계산), 클리닉 검색창 바로 아래·기관 카드 바로 위의 **반입 준비물·체크리스트 배너(KO 전용)** 와 그 아래 **제휴 1탭 직행 바(KO/EN 공통, `eSIM 할인`·`스카이라이너`·`신주쿠 숙소` 주황 버튼 3개 + 한 줄 제휴 고지)**, 카드마다 **3칸 가격 타일 + 펼치기식 전체 가격표·주소·비용 규칙**, 화면 아래 **5탭 고정 내비게이션(클리닉·예약·계산기·반입·실전팁)** 으로 구성됩니다. 팔레트는 오프화이트(`#f4f7f6`)·흰 카드·테일(`#0f766e`), 본문 글꼴은 시스템 글꼴 스택이고, 상단 퀵 스위처 알약만 Pretendard 서브셋(`fonts/pretendard-qs.woff2`·스위처 라벨 글자만 추린 26KB, SIL OFL 1.1)으로 렌더합니다. 폰트 파일을 저장소에 직접 두고 서비스 워커가 프리캐시하므로 외부 CDN 없이 오프라인에서도 같은 서체로 보입니다.
 
-처음 여는 언어는 **① 주소의 `?lang=en`/`?lang=ko` → ② 이전에 고른 언어(브라우저 저장) → ③ 브라우저 언어** 순으로 정해집니다. 한국어 브라우저가 아니면(일본어·중국어·스페인어 등) 영어로 자동 표시되며, 공유용 영어 링크는 `https://jpsave.com/Japan-mounjaro-helper/?lang=en` 입니다. `?lang=` 링크로 들어온 뒤 `한국어`를 누르면 주소의 값도 함께 바뀝니다.
+화면 언어는 **페이지 주소**가 정합니다. 한국어는 `https://jpsave.com/Japan-mounjaro-helper/`, 영어는 전용 주소 `https://jpsave.com/Japan-mounjaro-helper/en/` 입니다(jmh-v35). 한국어 페이지는 **한국어 브라우저·검색 크롤러·KO를 고른 사람**에게 그대로 열리고, 그 밖의 브라우저(영어·일본어·중국어 등)는 `<head>`의 작은 스크립트가 즉시 `/en/`으로 보냅니다. 상단 `한국어 | EN` 버튼은 두 주소를 오가며, 고른 언어는 `jpsave_lang_manual`(브라우저 저장)에 남겨 자동 이동이 되돌리지 않습니다. `?lang=en`·`?lang=ko` 링크도 계속 동작합니다.
 
 - 앱: [`index.html`](./index.html) (기관 데이터 폴백 내장)
 - 기관 데이터: [`clinics.json`](./clinics.json) — 11곳, 한국어·영어 필드. 앱은 실행 시 `fetch('./clinics.json')`을 시도하고, `file://`·오프라인·실패 시 `index.html` 내장 사본으로 자동 폴백합니다
@@ -164,12 +164,12 @@ git push -u origin main
 ### 배포 후 체크
 
 - 모바일에서 실제 기기로 열어 폰트·줄바꿈·하단 탭 가림 확인
-- Chrome DevTools → **Application** 탭에서 Manifest 오류 없음 · Service Worker `activated` · 캐시 `jmh-v32` 생성 확인
+- Chrome DevTools → **Application** 탭에서 Manifest 오류 없음 · Service Worker `activated` · 캐시 `jmh-v35` 생성 확인
 - 홈 화면에 추가한 뒤 비행기 모드에서 재실행 → 화면이 뜨는지 확인(오프라인 캐시)
 - `index.html`을 수정해 다시 배포하면, 서비스 워커 캐시는 버전(`sw.js`의 `VERSION`)을 올려야 확실히 갱신됩니다
 - 도메인 연결 시 HTTPS 강제
 - 데이터 갱신: **`clinics.json`만 수정**하고 `python3 tools/embed_clinics.py`로 `index.html` 내장 폴백을 다시 생성한 뒤 `2026-11 확인` 표기를 갱신 (두 데이터가 같은지 `python3 tools/embed_clinics.py --check`, `test_app.py`가 검사)
-- 서비스 워커 캐시 이름은 `jmh-v32`(`clinics.json`·스위처 서체 `fonts/pretendard-qs.woff2` 프리캐시 포함). 외부 리소스(GoatCounter 카운터 JSON·`count.js` · 쿠팡 링크 · 3ha.in 제휴 링크)는 서비스 워커가 가로채지 않아 캐시되지 않습니다. `robots.txt`·`sitemap.xml`도 서비스 워커가 가로채지 않고 네트워크 결과를 그대로 돌려줍니다(크롤러가 원본을 받도록).
+- 서비스 워커 캐시 이름은 `jmh-v35`(`clinics.json`·스위처 서체 `fonts/pretendard-qs.woff2` 프리캐시 포함). 외부 리소스(GoatCounter 카운터 JSON·`count.js` · 쿠팡 링크 · 3ha.in 제휴 링크)는 서비스 워커가 가로채지 않아 캐시되지 않습니다. `robots.txt`·`sitemap.xml`도 서비스 워커가 가로채지 않고 네트워크 결과를 그대로 돌려줍니다(크롤러가 원본을 받도록).
 - 방문자 통계: `index.html` 끝에 GoatCounter 스크립트(`https://swbae12345.goatcounter.com/count`, `https://gc.zgo.at/count.js`)가 삽입되어 있고, 집계는 그 주소의 대시보드에서 확인합니다. 입력값은 전송되지 않으며 쿠키도 쓰지 않습니다.
 - 상단 헤더 방문자 수 배지(순 방문자): 헤더의 `가격·시간 2026-11 확인` 태그 옆에 `방문자 N명`(KO) / `N visitors`(EN) 알약이 표시됩니다. 값은 GoatCounter 공개 카운터 JSON `https://swbae12345.goatcounter.com/counter/%2FJapan-mounjaro-helper%2F.json`의 `count_unique`(중복 제거 순 방문자 수)이며, `count_unique`가 없으면 `count`를 씁니다. 배지는 **표시만** 하므로 페이지를 새로고침해도 집계가 늘지 않고, 5분마다 다시 읽어 갱신합니다(CORS `access-control-allow-origin: *` 확인). 첫 조회 전이거나 네트워크 실패·오프라인이면 **배지는 조용히 숨겨집니다**(오류 표시 없음). 제목·`aria-label`에 '중복 제거 순 방문자 수 · 5분마다 갱신'을 안내합니다.
 
@@ -217,16 +217,17 @@ git push -u origin main
 | `<title>` | `일본 마운자로 클리닉 11곳 공개가 비교 · 반입·대마도 수령 가이드` |
 | `meta description` | 클리닉 11곳 공개가·진찰료·예약 경로 + 보냉팩 100g·800달러 면세·대마도 수령·키레이패스, 알선·대행 아님 고지 |
 | canonical | `https://jpsave.com/Japan-mounjaro-helper/` |
-| hreflang | `ko` = 루트, `en` = `?lang=en`, `x-default` = 루트 |
+| hreflang | `ko` = 루트, `en` = `/en/`, `x-default` = 루트 (양쪽 페이지 모두 3종) |
 | Open Graph | `og:type/site_name/title/description/url/locale(ko_KR)/locale:alternate(en_US)/image` — `og:image`는 실제 파일인 `icon-512.png`(512×512) |
 | Twitter Card | `twitter:card=summary`, `twitter:title/description/image` |
 | JSON-LD | `WebApplication`(무료 Offer price 0, `inLanguage [ko,en]`) + `FAQPage` 5문항 — 모두 화면의 **실전팁·FAQ 탭**에 있는 실제 문답(보냉제 100g·대마도 3일 보관·800달러 면세·키레이패스 예약·영문 증명서) |
 | `robots.txt` | 전체 허용(`User-agent: *`, `Yeti`, `Daum`) + `Sitemap:` 절대 URL |
-| `sitemap.xml` | 한국어 루트·영어 `?lang=en` 2개 URL, 각각 `xhtml:link` hreflang 3종, `lastmod 2026-11-28` |
+| `sitemap.xml` | 한국어 루트·영어 `/en/` 2개 URL, 각각 `xhtml:link` hreflang 3종, `lastmod 2026-12-02` |
 
 - JSON-LD는 화면에 실제로 보이는 문구만 옮겼습니다(없는 가격·효능·후기 없음). 의료 조언·알선 문구는 넣지 않았습니다.
 - 언어 전환 JS(`applyStatic`)도 `<title>`과 **같은 문자열**로 문서 제목을 바꿉니다(KO→SEO 제목, EN→`Japan Mounjaro Clinics Compared — Import & Tsushima Pickup Guide`). 정적 `<title>`과 런타임 제목이 갈라지지 않도록 테스트로 고정했습니다.
 - 서비스 워커는 `/robots.txt`·`/sitemap.xml` 요청을 가로채지 않고 네트워크로 그대로 보냅니다(앱 셸로 대체 응답되거나 캐시에 남지 않도록 `SEO_PATH` 조기 반환).
+- 영어 전용 페이지: `en/index.html`은 한국어 `index.html`을 원본으로 `tools/build_en_pages.py`가 만듭니다(영어 head 메타·JSON-LD + 영어로 미리 렌더링한 본문). 한국어 페이지를 고친 뒤에는 `python3 tools/build_en_pages.py`를 다시 실행해 영어 페이지를 갱신하세요. 서비스 워커는 `/en/` 이동을 한국어 셸로 덮어쓰지 않고 `en/index.html`로 따로 캐시합니다.
 - 검색 등록 순서: ① [Google Search Console](https://search.google.com/search-console) → URL 접두어 `https://jpsave.com/Japan-mounjaro-helper/` 추가 → `robots.txt`·`sitemap.xml` 확인 → **색인 생성 요청** ② [네이버 서치어드바이저](https://searchadvisor.naver.com) → 사이트 등록 → **소유확인 메타태그**를 `index.html` `<head>`에 붙이고 재배포 → **사이트맵 제출**·**수집 요청**. 검증용 메타태그는 받은 뒤 `index.html`에 넣어야 하므로, 값만 전달받아 붙이면 됩니다.
 - 리치 결과(FAQ)는 구글이 `FAQPage` 구조화 데이터를 2023-08부터 일반 사이트에는 더 이상 표시하지 않습니다(정부·의료기관 사이트 한정). 마크업은 유지하되 **리치 결과 노출을 기대하지 말고**, 색인·스니펫 정확도를 목적으로 둡니다.
 

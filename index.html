@@ -1,8 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){
+      var m=null;try{m=localStorage.getItem('jpsave_lang_manual');}catch(e){}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}
+    }
+    var path=location.pathname.replace(/index\.html$/,'');
+    if(path.charAt(path.length-1)!=='/')path+='/';
+    try{p.delete('lang');}catch(e){}
+    var qs=p.toString();
+    location.replace(path+'en/'+(qs?'?'+qs:'')+(location.hash||''));
+  }catch(e){}
+})();
+</script>
+<!-- /lang-router -->
 <meta name="theme-color" content="#0f766e">
 <meta name="color-scheme" content="light">
 <meta name="description" content="도쿄·오사카·후쿠오카·나고야·삿포로 마운자로 클리닉 11곳의 공개가·진찰료·예약 경로를 비교하고, 기내 보냉팩 100g 규칙·800달러 면세 합산·대마도 수령·키레이패스 예약까지 방문 준비를 정리했습니다. 알선·예약 대행이 아닙니다.">
@@ -20,7 +43,7 @@
 <title>일본 마운자로 클리닉 11곳 공개가 비교 · 반입·대마도 수령 가이드</title>
 <link rel="canonical" href="https://jpsave.com/Japan-mounjaro-helper/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/Japan-mounjaro-helper/">
-<link rel="alternate" hreflang="en" href="https://jpsave.com/Japan-mounjaro-helper/?lang=en">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/Japan-mounjaro-helper/en/">
 <link rel="alternate" hreflang="x-default" href="https://jpsave.com/Japan-mounjaro-helper/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="일본 마운자로 방문 도우미">
@@ -1970,6 +1993,8 @@
     // 1) ?lang= 공유 링크 (영어 링크는 한국어로 먼저 본 방문자에게도 영어로 열린다)
     var fromQuery = queryLang();
     if (fromQuery) return fromQuery;
+    var pg = document.documentElement.getAttribute('data-page-lang');
+    if (pg === 'ko' || pg === 'en') return pg;
     // 2) 이전 선택(localStorage)
     var saved = null;
     try { saved = localStorage.getItem(LANG_KEY); } catch (e) { saved = null; }
@@ -2153,7 +2178,7 @@
     for (i = 0; i < qsLinks.length; i++) {
       var qsBase = qsLinks[i].getAttribute('data-qs-href');
       if (!qsBase) continue;
-      qsLinks[i].setAttribute('href', lang === 'en' ? qsBase + (qsBase.indexOf('?') < 0 ? '?lang=en' : '&lang=en') : qsBase);
+      qsLinks[i].setAttribute('href', lang === 'en' ? qsBase + 'en/' : qsBase);
     }
     // 상단 언어 버튼
     var ko = $('langKo'), en = $('langEn');
@@ -2163,6 +2188,7 @@
       ko.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
       en.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     }
+    localizeSiteLinks();
     // 문서 메타
     try {
       if (document.documentElement) document.documentElement.lang = lang;
@@ -2185,6 +2211,37 @@
     renderVisitBadge();
   }
 
+  /* ── 언어 이동 ────────────────────────────────────────────────────────
+     같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
+     jpsave_lang_manual 에 남겨 자동 리다이렉트가 되돌리지 않게 한다. */
+  function langPath(l) {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    if (l === 'en') return /(^|\/)en\/$/.test(p) ? p : p + 'en/';
+    return p.replace(/en\/$/, '');
+  }
+  function goLang(l) {
+    var cur = document.documentElement.getAttribute('data-page-lang') || 'ko';
+    try { localStorage.setItem('jpsave_lang_manual', l); } catch (e) { }
+    if (l === cur) { setLang(l, false); return; }
+    var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
+  }
+  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  function localizeSiteLinks() {
+    if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
+    var as = document.querySelectorAll('a[href]'), host = location.hostname;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], raw = a.getAttribute('href'), u;
+      if (!raw || raw.charAt(0) === '#') continue;
+      try { u = new URL(raw, location.href); } catch (e) { continue; }
+      if (u.hostname !== 'jpsave.com' && u.hostname !== host) continue;
+      if (!SITE_PATHS[u.pathname]) continue;
+      u.pathname = u.pathname + 'en/';
+      a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
+    }
+  }
   function setLang(lang) {
     LANG = (lang === 'en') ? 'en' : 'ko';
     try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
@@ -2992,8 +3049,8 @@
 
     // language buttons
     var koBtn = $('langKo'), enBtn = $('langEn');
-    if (koBtn) koBtn.addEventListener('click', function () { setLang('ko'); });
-    if (enBtn) enBtn.addEventListener('click', function () { setLang('en'); });
+    if (koBtn) koBtn.addEventListener('click', function () { goLang('ko'); });
+    if (enBtn) enBtn.addEventListener('click', function () { goLang('en'); });
 
     // 클리닉 첫 화면 CTA → 반입 탭 전환 후 준비물 카드로 이동 (KO 전용 카드)
     if ($('importSuppliesCta')) $('importSuppliesCta').addEventListener('click', function () {

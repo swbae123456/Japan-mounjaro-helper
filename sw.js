@@ -61,8 +61,11 @@
  *      (jpsave.com 공통 정책 페이지, KO/EN).
  * v34: 실전 팁·FAQ에 롱테일 Q&A 2건 추가(공개가에 진찰료·초진비 포함 여부,
  *      일본어 문구 생성기 활용법) + FAQPage JSON-LD를 화면 Q&A 8건과 일치하게 재생성.
+ * v35: 영어 전용 주소 /Japan-mounjaro-helper/en/ 추가 — 같은 앱 셸을 영어로 미리 렌더링한
+ *      정적 페이지. 서비스 워커는 /en/ 이동을 셸(index.html)로 덮어쓰지 않고 따로 캐시하며,
+ *      오프라인 폴백도 영어 이동이면 en/index.html로 받는다.
  */
-const VERSION = 'v34';
+const VERSION = 'v35';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
@@ -106,15 +109,18 @@ self.addEventListener('fetch', (event) => {
   if (SEO_PATH.test(url.pathname)) return;
 
   // 페이지 이동 요청은 항상 index.html(또는 './')로 응답
+  // 영어 주소(/en/)는 별도 셸로 캐시한다 — 한국어 셸을 영어 응답으로 덮어쓰지 않도록.
   if (req.mode === 'navigate') {
+    const isEn = /\/en\/(index\.html)?$/.test(url.pathname);
+    const shellKey = isEn ? './en/index.html' : './index.html';
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          caches.open(CACHE).then((cache) => cache.put(shellKey, copy));
           return res;
         })
-        .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+        .catch(() => caches.match(shellKey).then((hit) => hit || caches.match('./index.html')).then((hit) => hit || caches.match('./')))
     );
     return;
   }

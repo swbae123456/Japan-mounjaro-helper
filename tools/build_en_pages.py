@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Build the English SEO pages (/en/) from the Korean source pages.
+
+For every configured page this script:
+  1. takes the Korean page (the single source of truth for markup + app logic),
+  2. swaps the <head> metadata for an English block (title, description, canonical,
+     hreflang, OG/Twitter, JSON-LD) and marks <html lang="en" data-page-lang="en">,
+  3. rewrites relative asset paths to root-absolute ones so nothing 404s from /en/,
+  4. pre-renders the page in headless Chromium at 390 px with the app in English, and
+     saves the rendered DOM as the static English page — so crawlers get real English
+     text and visitors see English on the first paint (no Korean flash).
+
+Re-run after changing the Korean page:  python3 tools/build_en_pages.py
+Requires: python3 with playwright (chromium installed).
+
+This copy builds the /Japan-mounjaro-helper/en/ page; the same script ships in the
+swbae123456.github.io repo for the other four pages.
+"""
+from __future__ import annotations
+
+import functools
+import http.server
+import os
+import tempfile
+import json
+import posixpath
+import re
+import socketserver
+import sys
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+REPO = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://jpsave.com'
+
+PAGES = [
+    {
+        'ko': 'index.html',
+        'base': 'Japan-mounjaro-helper',
+        'slug': 'en',
+        'title': 'Japan Mounjaro Clinics Compared — Import, Tsushima Pickup & Booking Guide',
+        'desc': ('Self-pay mounjaro prices published by 11 clinics in Tokyo, Osaka, Fukuoka, Nagoya and '
+                 'Sapporo, with consultation fees and booking routes, plus the 100 g ice-pack rule for '
+                 'carry-on, the US$800 duty-free allowance, Tsushima pickup and KireiPass booking notes.'),
+        'og_title': 'Japan Mounjaro Clinics Compared — prices, import & Tsushima pickup',
+        'og_desc': ('Published self-pay prices from 11 clinics in Japan, the carry-on ice-pack rule, the '
+                    'US$800 allowance and Tsushima pickup. Information only — no clinic referrals.'),
+        'tw_title': 'Japan Mounjaro Clinics Compared — prices & import guide',
+        'tw_desc': '11 clinics with published self-pay prices · carry-on ice-pack rule · US$800 allowance · Tsushima pickup.',
+        'site_name': 'Japan Mounjaro Visit Helper',
+        'app_type': 'WebApplication',
+        'app_name': 'Japan Mounjaro Visit Helper',
+        'app_alt': '일본 마운자로 방문 도우미',
+        'app_desc': ('Self-pay prices published by 11 mounjaro clinics in Tokyo, Osaka, Fukuoka, Nagoya and '
+                     'Sapporo, with consultation fees and booking routes, plus carry-on, duty-free and '
+                     'Tsushima pickup preparation. Not a clinic broker, booking agent or medicine advert.'),
+        'app_category': 'HealthApplication',
+        'og_image': '/Japan-mounjaro-helper/icon-512.png',
+        'og_image_alt': 'Japan Mounjaro Visit Helper app icon',
+        'faq': 'jmh',
+        'ready': "document.querySelectorAll('#faqList details').length > 5",
+    },
+]
+
+
+# ---------------------------------------------------------------- helpers
+def absolutize(value: str, base: str) -> str:
+    """Turn a relative URL on a page at /<base>/ into a root-absolute path."""
+    v = value.strip()
+    if not v or v.startswith(('#', '/', 'http:', 'https:', '//', 'data:', 'mailto:', 'tel:', 'javascript:')):
+        return value
+    if any(t in v for t in ("' +", "+ '", "${", "<", ">", " ")):
+        return value  # template / JS expression, handled separately
+    root = '/' + (base + '/' if base else '')
+    return posixpath.normpath(posixpath.join(root, v))
+
+
+ATTR_RE = re.compile(r'(?P<pre>\b(?:href|src|data-zoom)=")(?P<val>[^"]*)(?P<post>")')
+CSS_URL_RE = re.compile(r'url\((?P<q>["\']?)(?P<val>[^)"\']+)(?P=q)\)')
+
+
+def rewrite_urls(html: str, base: str) -> str:
+    def attr(m):
+        return m.group('pre') + absolutize(m.group('val'), base) + m.group('post')
+
+    def css(m):
+        return 'url(' + m.group('q') + absolutize(m.group('val'), base) + m.group('q') + ')'
+
+    html = ATTR_RE.sub(attr, html)
+    html = CSS_URL_RE.sub(css, html)
+    # relative paths built inside JS strings
+    if base:
+        html = html.replace('"img/', '"' + '/' + base + '/img/')
+        html = html.replace("'img/", "'" + '/' + base + '/img/')
+    html = html.replace("fetch('cards.json'", "fetch('/pokemon-cards/cards.json'")
+    html = html.replace("fetch('./clinics.json'", "fetch('/Japan-mounjaro-helper/clinics.json'")
+    html = html.replace("register('./sw.js')", "register('/Japan-mounjaro-helper/sw.js')")
+    return html
+
+
+def split_doc(html: str):
+    m = re.search(r'<head>(.*?)</head>', html, re.S)
+    if not m:
+        raise SystemExit('no <head> found')
+    head = m.group(1)
+    rest = html[m.end():]
+    bm = re.search(r'<body([^>]*)>(.*)</body>', rest, re.S)
+    if not bm:
+        raise SystemExit('no <body> found')
+    return head, bm.group(1), bm.group(2)
+
+
+def keep_head_lines(head: str):
+    """Head lines worth keeping: charset, viewport, verification, theme, icons, preloads."""
+    out, skip_ld, skip_router = [], False, False
+    for line in head.split('\n'):
+        s = line.strip()
+        if skip_router:
+            if '<!-- /lang-router -->' in s:
+                skip_router = False
+            continue
+        if '<!-- lang-router' in s:
+            skip_router = True
+            continue
+        if skip_ld:
+            if '</script>' in s:
+                skip_ld = False
+            continue
+        if s.startswith('<script type="application/ld+json">'):
+            if '</script>' not in s:
+                skip_ld = True
+            continue
+        if re.match(r'<title>', s):
+            continue
+        if re.match(r'<meta name="description"', s):
+            continue
+        if re.match(r'<link rel="canonical"', s):
+            continue
+        if re.match(r'<link rel="alternate" hreflang=', s):
+            continue
+        if re.match(r'<meta (property|name)="(og|twitter):', s):
+            continue
+        out.append(line)
+    return out
+
+
+def en_head(cfg) -> str:
+    ko_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '')
+    en_url = ko_url + cfg['slug'] + '/'
+    img_url = ORIGIN + cfg['og_image'] if cfg['og_image'].startswith('/') else cfg['og_image']
+    ko_lines = keep_head_lines(cfg['_head'])
+    # drop the router script block that sits in the Korean head
+    ko_lines = [ln for ln in ko_lines if 'lang-router' not in ln]
+    block = f"""<title>{cfg['title']}</title>
+<meta name="description" content="{cfg['desc']}">
+<link rel="canonical" href="{en_url}">
+<link rel="alternate" hreflang="ko" href="{ko_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="x-default" href="{ko_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{cfg['site_name']}">
+<meta property="og:title" content="{cfg['og_title']}">
+<meta property="og:description" content="{cfg['og_desc']}">
+<meta property="og:url" content="{en_url}">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="{img_url}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="{cfg['og_image_alt']}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{cfg['tw_title']}">
+<meta name="twitter:description" content="{cfg['tw_desc']}">
+<meta name="twitter:image" content="{img_url}">
+<meta name="twitter:image:alt" content="{cfg['og_image_alt']}">
+<script type="application/ld+json">__LDJSON__</script>"""
+    # insert the English block right after the viewport line, then the rest
+    lines, inserted = [], False
+    for ln in ko_lines:
+        lines.append(ln)
+        if not inserted and 'name="viewport"' in ln:
+            lines.append(block)
+            inserted = True
+    if not inserted:
+        lines.insert(0, block)
+    return '\n'.join(lines)
+
+
+def build_ldjson(cfg, en_url: str, faq) -> str:
+    ko_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '')
+    graph = [{
+        '@type': cfg['app_type'],
+        '@id': en_url + ('#website' if cfg['app_type'] == 'WebSite' else '#webapp'),
+        'url': en_url,
+        'name': cfg['app_name'],
+        'alternateName': cfg['app_alt'],
+        'description': cfg['app_desc'],
+        'inLanguage': ['en', 'ko'],
+        'isAccessibleForFree': True,
+    }]
+    if cfg['app_type'] == 'WebSite':
+        graph[0]['publisher'] = {
+            '@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'jpsave.com',
+            'url': ORIGIN + '/', 'logo': ORIGIN + '/jpsave-logo.png',
+            'email': 'swbae123456@users.noreply.github.com',
+        }
+    else:
+        graph[0].update({
+            'applicationCategory': cfg.get('app_category', 'UtilitiesApplication'),
+            'operatingSystem': 'Any (web browser)',
+            'browserRequirements': 'Requires JavaScript',
+            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW'},
+        })
+    if faq:
+        graph.append({
+            '@type': 'FAQPage',
+            '@id': en_url + '#faq',
+            'inLanguage': 'en',
+            'mainEntity': [{
+                '@type': 'Question',
+                'name': q['q'],
+                'acceptedAnswer': {'@type': 'Answer', 'text': q['a']},
+            } for q in faq],
+        })
+    data = {'@context': 'https://schema.org', '@graph': graph}
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+FAQ_JS = r"""
+(kind) => {
+  const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  if (kind === 'qa') {
+    document.querySelectorAll('details').forEach((d) => {
+      const q = d.querySelector('.qa-qe'), a = d.querySelector('.qa-be');
+      if (q && a) out.push({ q: clean(q.textContent), a: clean(a.textContent) });
+    });
+  } else if (kind === 'jmh') {
+    document.querySelectorAll('#faqList details').forEach((d) => {
+      const s = d.querySelector('summary'), b = d.querySelector('.faq-body');
+      if (!s || !b) return;
+      const c = s.cloneNode(true);
+      c.querySelectorAll('.idx,.chev').forEach((x) => x.remove());
+      out.push({ q: clean(c.textContent), a: clean(b.textContent) });
+    });
+  }
+  return out;
+}
+"""
+
+
+def serve(root: Path):
+    # The page lives under /Japan-mounjaro-helper/ on jpsave.com, so mount the repo at that
+    # path in a throwaway directory: absolute asset paths then resolve exactly as live.
+    mount = tempfile.mkdtemp(prefix='jmh-serve-')
+    os.symlink(root, os.path.join(mount, 'Japan-mounjaro-helper'))
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=mount)
+    httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
+    httpd.daemon_threads = True
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, httpd.server_address[1]
+
+
+def main():
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    httpd, port = serve(REPO)
+    print('serving', REPO, 'on', port)
+    problems = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for cfg in PAGES:
+                if only and only not in cfg['ko']:
+                    continue
+                ko_path = REPO / cfg['ko']
+                ko_html = ko_path.read_text(encoding='utf-8')
+                head, body_attrs, _ = split_doc(ko_html)
+                cfg['_head'] = head
+                en_path = ko_path.parent / cfg['slug'] / 'index.html'
+                en_path.parent.mkdir(parents=True, exist_ok=True)
+
+                # stage: Korean body + English head, so the app runs in English at the real URL
+                stage = ('<!DOCTYPE html>\n<html lang="en" data-page-lang="en">\n<head>\n'
+                         + en_head(cfg) + '\n</head>\n<body' + body_attrs + '>'
+                         + KO_BODY(ko_html) + '</body>\n</html>\n')
+                en_path.write_text(rewrite_urls(stage, cfg['base']), encoding='utf-8')
+
+                ctx = browser.new_context(viewport={'width': 390, 'height': 844},
+                                          device_scale_factor=2, is_mobile=True, has_touch=True,
+                                          locale='en-US', timezone_id='Asia/Seoul')
+                page = ctx.new_page()
+                errs = []
+                page.on('console', lambda m, e=errs: e.append(m.text) if m.type == 'error' else None)
+                page.on('pageerror', lambda ex, e=errs: e.append('pageerror: ' + str(ex)))
+                url = f'http://127.0.0.1:{port}/{cfg["base"] + "/" if cfg["base"] else ""}{cfg["slug"]}/'
+                page.goto(url, wait_until='load', timeout=45000)
+                page.wait_for_function(cfg['ready'], timeout=20000)
+                page.wait_for_timeout(600)
+                faq = page.evaluate(FAQ_JS, cfg['faq']) if cfg['faq'] else []
+                # 방문자 배지 숫자는 이 순간의 스냅숏일 뿐이므로 정적 HTML에는 남기지 않는다
+                page.evaluate("document.querySelectorAll('#visitBadge').forEach(function(e){e.hidden=true;e.textContent='';})")
+                en_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '') + cfg['slug'] + '/'
+                body_html = page.evaluate('document.body.innerHTML')
+                attrs = page.evaluate(
+                    "Array.from(document.body.attributes).map(a => a.name + '=\"' + a.value + '\"').join(' ')")
+                ctx.close()
+
+                page_html = ('<!DOCTYPE html>\n<html lang="en" data-page-lang="en">\n<head>\n'
+                             + en_head(cfg).replace('__LDJSON__', build_ldjson(cfg, en_url, faq))
+                             + '\n</head>\n<body ' + attrs + '>' + body_html + '</body>\n</html>\n')
+                page_html = rewrite_urls(page_html, cfg['base'])
+                en_path.write_text(page_html, encoding='utf-8')
+                size = en_path.stat().st_size
+                print(f'built {en_path.relative_to(REPO)}  {size/1024:.0f} KB  faq={len(faq)}  '
+                      f'console_errors={len(errs)}')
+                if errs:
+                    problems.append((cfg['ko'], errs[:5]))
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    if problems:
+        print('\n!! console errors during pre-render:')
+        for ko, errs in problems:
+            print(' ', ko, errs)
+        return 1
+    print('\nOK')
+    return 0
+
+
+def KO_BODY(html: str) -> str:
+    return re.search(r'<body([^>]*)>(.*)</body>', html, re.S).group(2)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
