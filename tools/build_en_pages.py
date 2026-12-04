@@ -58,6 +58,19 @@ PAGES = [
         'app_category': 'HealthApplication',
         'og_image': '/Japan-mounjaro-helper/img/og/mounjaro-en.png',
         'og_image_alt': 'Japan Mounjaro Clinics — 11 clinics compared, prices and import',
+        'breadcrumb': [
+            ('jpsave.com', 'https://jpsave.com/'),
+            ('Japan mounjaro visit helper', 'https://jpsave.com/Japan-mounjaro-helper/en/'),
+        ],
+        'itemlist': {
+            'name': 'Japan mounjaro helper — comparison topics',
+            'items': [
+                ('Published self-pay prices from 11 clinics, by dose', '?tab=clinics'),
+                ('Japanese phrases for booking notes', '?tab=booking'),
+                ('Clinic, travel and fee cost calculator', '?tab=cost'),
+                ('Carry-on and ice-pack checklist', '?tab=import'),
+            ],
+        },
         'faq': 'jmh',
         'ready': "document.querySelectorAll('#faqList details').length > 5",
     },
@@ -224,8 +237,39 @@ def build_ldjson(cfg, en_url: str, faq) -> str:
                 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']},
             } for q in faq],
         })
+    crumb = cfg.get('breadcrumb')
+    if crumb:
+        graph.append({
+            '@type': 'BreadcrumbList',
+            '@id': en_url + '#breadcrumb',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': _ld_url(u, en_url)}
+                for i, (n, u) in enumerate(crumb)
+            ],
+        })
+    ilist = cfg.get('itemlist')
+    if ilist:
+        graph.append({
+            '@type': 'ItemList',
+            '@id': en_url + '#compare',
+            'name': ilist['name'],
+            'numberOfItems': len(ilist['items']),
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': _ld_url(u, en_url)}
+                for i, (n, u) in enumerate(ilist['items'])
+            ],
+        })
     data = {'@context': 'https://schema.org', '@graph': graph}
     return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def _ld_url(u: str, en_url: str) -> str:
+    """Fully-qualified URL for a structured-data entry: '?tab=x' follows the page itself."""
+    if u.startswith('?'):
+        return en_url + u
+    if u.startswith('http'):
+        return u
+    return ORIGIN + u
 
 
 FAQ_JS = r"""

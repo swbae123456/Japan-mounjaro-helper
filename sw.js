@@ -74,7 +74,7 @@
  *      parseInt가 '1'로 잘리던 문제 수정 — 숫자만 남겨 파싱.
  * v39: 영어 페이지 배지 마크업에 아이콘·숫자 자리(#visitText)가 빠져 빈 알약만 보이던 문제 수정.
  */
-const VERSION = 'v39';
+const VERSION = 'v40';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [

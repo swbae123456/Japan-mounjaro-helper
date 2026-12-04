@@ -121,6 +121,56 @@
           }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jpsave.com/Japan-mounjaro-helper/en/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "jpsave.com",
+          "item": "https://jpsave.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Japan mounjaro visit helper",
+          "item": "https://jpsave.com/Japan-mounjaro-helper/en/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jpsave.com/Japan-mounjaro-helper/en/#compare",
+      "name": "Japan mounjaro helper — comparison topics",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Published self-pay prices from 11 clinics, by dose",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/en/?tab=clinics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Japanese phrases for booking notes",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/en/?tab=booking"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clinic, travel and fee cost calculator",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/en/?tab=cost"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Carry-on and ice-pack checklist",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/en/?tab=import"
+        }
+      ]
     }
   ]
 }</script>
@@ -938,12 +988,7 @@
         <span data-en="Information only · not a broker">Information only · not a broker</span>
       </button>
       <span class="top-meta">
-        <span class="visit-badge" id="visitBadge" title="Unique visitors (duplicates removed) · refreshed every 5 min" aria-label="Unique visitors (duplicates removed) · refreshed every 5 min" hidden="">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.4"></circle><path d="M5.2 20c0-3.5 3-5.6 6.8-5.6s6.8 2.1 6.8 5.6"></path>
-          </svg>
-          <span id="visitText"></span>
-        </span>
+        <span class="visit-badge" id="visitBadge" title="Unique visitors (duplicates removed) · refreshed every 5 min" aria-label="Unique visitors (duplicates removed) · refreshed every 5 min" hidden=""></span>
         <span class="verified-tag" data-en="Prices &amp; hours checked 2026-11">Prices &amp; hours checked 2026-11</span>
       </span>
     </div>
@@ -2778,6 +2823,21 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     if (tab === 'import') updateChecklistUI();
   }
 
+  /* ---- 대문 딥링크: ?tab=clinics 처럼 들어오면 그 탭을 바로 연다 ----
+     (대문 카드의 세부 바로가기 칩이 이 주소로 연결된다. 모르는 값이면 무시) */
+  function initialTab() {
+    var name = null;
+    try { name = new URLSearchParams(location.search).get('tab'); } catch (e) { name = null; }
+    if (!name) {
+      var h = String(location.hash || '').replace(/^#(?:tab[-=])?/, '');
+      if (h && /^[a-z]+$/.test(h)) name = h;
+    }
+    if (!name) return;
+    name = String(name).toLowerCase();
+    if (!document.getElementById('panel-' + name)) return;
+    switchTab(name);
+  }
+
   /* ---------- 이름 변환 (KO) ---------- */
   function updateKata() {
     var surEl = $('surName'), givenEl = $('givenName');
@@ -3332,6 +3392,7 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     updateKata();
     updateNote();
     updateCost();
+    initialTab();
 
     // 최신 기관 데이터(clinics.json) 시도 — 실패하면 내장 데이터 유지
     loadClinicsJson();

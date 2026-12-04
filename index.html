@@ -129,6 +129,56 @@
           "acceptedAnswer": { "@type": "Answer", "text": "‘예약’ 탭에서 세 가지를 바로 만들 수 있습니다. 한글 성·이름을 넣으면 예약 폼의 フリガナ 칸에 쓸 카타카나가 나오고, 붙여쓰기 형태로도 복사됩니다. 용량·기간과 ‘영문 처방·소지 증명서 문의’, ‘초진 대면 진료 희망’을 고르면 備考欄에 붙여 넣을 일본어 문장과 뜻이 함께 나옵니다. 보안검색대에서는 冷蔵が必要な処方薬（マンジャロ）の保冷剤です。 를 복사해 보냉제와 함께 보여주세요. 영어 화면에는 방문용 문구 8개가 복사 버튼과 함께 있습니다. 입력값은 서버로 전송되지 않고 저장되지 않습니다. 3개월(12펜)을 넘겨 예약하면 반입 상한을 넘으니 주의하세요." }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jpsave.com/Japan-mounjaro-helper/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "jpsave.com",
+          "item": "https://jpsave.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "일본 마운자로 방문 도우미",
+          "item": "https://jpsave.com/Japan-mounjaro-helper/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jpsave.com/Japan-mounjaro-helper/#compare",
+      "name": "일본 마운자로 방문 도우미 비교 항목",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "클리닉 11곳 공개가·용량별 가격 비교",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/?tab=clinics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "예약에 쓰는 일본어 문구 생성",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/?tab=booking"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "진찰료·교통비 합산 계산기",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/?tab=cost"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "기내 반입·보냉 체크리스트",
+          "url": "https://jpsave.com/Japan-mounjaro-helper/?tab=import"
+        }
+      ]
     }
   ]
 }
@@ -2767,6 +2817,21 @@
     if (tab === 'import') updateChecklistUI();
   }
 
+  /* ---- 대문 딥링크: ?tab=clinics 처럼 들어오면 그 탭을 바로 연다 ----
+     (대문 카드의 세부 바로가기 칩이 이 주소로 연결된다. 모르는 값이면 무시) */
+  function initialTab() {
+    var name = null;
+    try { name = new URLSearchParams(location.search).get('tab'); } catch (e) { name = null; }
+    if (!name) {
+      var h = String(location.hash || '').replace(/^#(?:tab[-=])?/, '');
+      if (h && /^[a-z]+$/.test(h)) name = h;
+    }
+    if (!name) return;
+    name = String(name).toLowerCase();
+    if (!document.getElementById('panel-' + name)) return;
+    switchTab(name);
+  }
+
   /* ---------- 이름 변환 (KO) ---------- */
   function updateKata() {
     var surEl = $('surName'), givenEl = $('givenName');
@@ -3321,6 +3386,7 @@
     updateKata();
     updateNote();
     updateCost();
+    initialTab();
 
     // 최신 기관 데이터(clinics.json) 시도 — 실패하면 내장 데이터 유지
     loadClinicsJson();
