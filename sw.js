@@ -72,8 +72,9 @@
  *      화면보다 길 때만 가장자리 페이드를 넣어 잘린 글자가 어색하지 않게.
  * v38: 방문자 배지가 1,000명을 넘기며 GoatCounter JSON의 얇은 공백(U+202F) 때문에
  *      parseInt가 '1'로 잘리던 문제 수정 — 숫자만 남겨 파싱.
+ * v39: 영어 페이지 배지 마크업에 아이콘·숫자 자리(#visitText)가 빠져 빈 알약만 보이던 문제 수정.
  */
-const VERSION = 'v38';
+const VERSION = 'v39';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
