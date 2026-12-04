@@ -2191,7 +2191,7 @@
         .then(function (data) {
           var raw = (data && data.count_unique !== undefined && data.count_unique !== null && data.count_unique !== '')
             ? data.count_unique : (data ? data.count : null);
-          var n = parseInt(raw, 10);
+          var n = parseInt(String(raw === undefined || raw === null ? '' : raw).replace(/[^\d]/g, ''), 10);
           if (!isFinite(n) || n <= 0) throw new Error('visit parse');
           visitCount = n;
           renderVisitBadge();

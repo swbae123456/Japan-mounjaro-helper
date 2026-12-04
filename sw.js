@@ -70,8 +70,10 @@
  *      페이지 끝 '다음에 도움되는 도구' 3장 크로스 링크 추가.
  * v37: 메타 설명을 검색 스니펫 길이(영 142자·한 74자)로 줄이고, 지역 칩 줄이
  *      화면보다 길 때만 가장자리 페이드를 넣어 잘린 글자가 어색하지 않게.
+ * v38: 방문자 배지가 1,000명을 넘기며 GoatCounter JSON의 얇은 공백(U+202F) 때문에
+ *      parseInt가 '1'로 잘리던 문제 수정 — 숫자만 남겨 파싱.
  */
-const VERSION = 'v37';
+const VERSION = 'v38';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
