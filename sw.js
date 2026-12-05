@@ -73,8 +73,12 @@
  * v38: 방문자 배지가 1,000명을 넘기며 GoatCounter JSON의 얇은 공백(U+202F) 때문에
  *      parseInt가 '1'로 잘리던 문제 수정 — 숫자만 남겨 파싱.
  * v39: 영어 페이지 배지 마크업에 아이콘·숫자 자리(#visitText)가 빠져 빈 알약만 보이던 문제 수정.
+ * v40: 대문 카드의 ?tab= 딥링크 진입 지원 + BreadcrumbList·ItemList 구조화 데이터.
+ * v41: 도시별 가이드 페이지(/tokyo/·/osaka/·/fukuoka/, /en/ 포함) 추가와 ?region= 딥링크 —
+ *      클리닉 탭 지역 칩 아래 '도시별 가이드' 링크, 주소의 region 값을 필터에 반영하고
+ *      칩을 누르면 주소도 함께 바뀐다(공유·새로고침 유지).
  */
-const VERSION = 'v40';
+const VERSION = 'v41';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [

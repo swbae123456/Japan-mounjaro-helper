@@ -373,6 +373,15 @@
   }
   .chip.is-active{background:#0f172a;border-color:#0f172a;color:#fff}
 
+  /* 도시별 가이드 링크 — 정적 페이지(/tokyo/ 등)로 가는 한 줄 */
+  .city-guides{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 11px;padding:0 2px}
+  .city-guides .cg-lb{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em;margin-right:1px}
+  .city-guides a{display:inline-flex;align-items:center;gap:3px;padding:2px 0;color:var(--brand-2);
+    font-size:11.5px;font-weight:700;letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.28)}
+  .city-guides a b{font-weight:700;color:var(--muted);font-size:10px}
+  .city-guides a .arr{font-size:10px;color:var(--brand);opacity:.8}
+  .city-guides .cg-sep{color:#c3d2ce;font-size:10px;font-style:normal;margin:0 1px}
+
   .filter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .switch{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);cursor:pointer;user-select:none}
   .switch input{position:absolute;opacity:0;width:0;height:0}
@@ -1038,6 +1047,13 @@
         <button class="chip" data-region-key="other" data-en="Other (Nagoya · Sapporo)" aria-pressed="false">Other (Nagoya · Sapporo)</button>
         <button class="chip" data-region-key="tsushima" data-en="Tsushima (delivery)" aria-pressed="false">Tsushima (delivery)</button>
       </div>
+
+      <nav class="city-guides" aria-label="City guides" data-en-aria="City guides">
+        <span class="cg-lb" data-en="City guides">City guides</span>
+        <a href="/Japan-mounjaro-helper/en/tokyo/" data-guide-city="tokyo">도쿄 <b data-guide-count="">4 clinics</b></a><i class="cg-sep" aria-hidden="true">·</i>
+        <a href="/Japan-mounjaro-helper/en/osaka/" data-guide-city="osaka">오사카 <b data-guide-count="">3 clinics</b></a><i class="cg-sep" aria-hidden="true">·</i>
+        <a href="/Japan-mounjaro-helper/en/fukuoka/" data-guide-city="fukuoka">후쿠오카 <b data-guide-count="">2 clinics</b></a>
+      </nav>
 
       <div class="filter-row">
         <label class="switch"><input type="checkbox" id="koreanOnly"><span></span><i id="langFilterLabel" data-en="English support verified">English support verified</i></label>
@@ -2294,6 +2310,13 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
       if (!qsBase) continue;
       qsLinks[i].setAttribute('href', lang === 'en' ? qsBase + 'en/' : qsBase);
     }
+    // 도시 가이드 링크: 영어 화면에서는 /en/ 도시 페이지로
+    var guideLinks = document.querySelectorAll('[data-guide-city]');
+    for (i = 0; i < guideLinks.length; i++) {
+      var gslug = guideLinks[i].getAttribute('data-guide-city');
+      guideLinks[i].setAttribute('href', '/Japan-mounjaro-helper/' + (lang === 'en' ? 'en/' : '') + gslug + '/');
+    }
+    fillCityGuideLinks();
     // 상단 언어 버튼
     var ko = $('langKo'), en = $('langEn');
     if (ko && en) {
@@ -2732,6 +2755,7 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
 
   function setRegion(key) {
     state.region = key;
+    syncRegionURL(key);
     var chips = document.querySelectorAll('#regionChips .chip');
     for (var i = 0; i < chips.length; i++) {
       var on = chips[i].getAttribute('data-region-key') === key;
@@ -3188,6 +3212,51 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     } catch (e) { /* file:// 또는 fetch 미지원 환경 */ }
   }
 
+  /* ---------- 도시·지역 딥링크 (?region=tokyo) ----------
+     · 도시 가이드 페이지(/tokyo/ 등)와 공유 링크가 같은 화면을 열도록,
+       주소의 region 값을 칩 상태에 반영하고 칩을 누르면 주소도 함께 바꿉니다. */
+  var REGION_KEYS = ['all', 'tokyo', 'osaka', 'fukuoka', 'other', 'tsushima'];
+  function regionFromURL() {
+    var key = null;
+    try {
+      var q = new URLSearchParams(location.search).get('region');
+      if (q) key = String(q).toLowerCase();
+    } catch (e) { key = null; }
+    if (!key) return null;
+    // 도시 페이지가 넘기는 값과 앱의 필터 키를 맞춘다
+    if (key === 'nagoya' || key === 'sapporo') key = 'other';
+    return REGION_KEYS.indexOf(key) >= 0 ? key : null;
+  }
+  function syncRegionURL(key) {
+    try {
+      if (!window.history || typeof window.history.replaceState !== 'function') return;
+      var href = String(location.href || '');
+      if (!href) return;
+      var base = href.split('#')[0];
+      var next;
+      if (!key || key === 'all') {
+        next = base.replace(/([?&])region=[^&#]*&?/, function (m, sep) {
+          return sep === '?' && m.slice(-1) === '&' ? '?' : '';
+        }).replace(/[?&]$/, '');
+      } else if (/[?&]region=/.test(base)) {
+        next = base.replace(/([?&])region=[^&#]*/, '$1region=' + encodeURIComponent(key));
+      } else {
+        next = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'region=' + encodeURIComponent(key);
+      }
+      if (next !== href) window.history.replaceState(null, '', next);
+    } catch (e) { }
+  }
+  function fillCityGuideLinks() {
+    var links = document.querySelectorAll('[data-guide-city]');
+    for (var i = 0; i < links.length; i++) {
+      var slug = links[i].getAttribute('data-guide-city');
+      var n = 0;
+      for (var j = 0; j < CLINICS.length; j++) if (CLINICS[j].regionKey === slug) n++;
+      var cnt = links[i].querySelector('[data-guide-count]');
+      if (cnt) cnt.textContent = n ? (LANG === 'en' ? n + ' clinics' : n + '곳') : '';
+    }
+  }
+
   /* ---------- init ---------- */
   function init() {
     LANG = detectLang();
@@ -3257,6 +3326,8 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
         setRegion(this.getAttribute('data-region-key'));
       });
     }
+    var wantedRegion = regionFromURL();
+    if (wantedRegion) setRegion(wantedRegion);
     if ($('koreanOnly')) $('koreanOnly').addEventListener('change', renderClinics);
     if ($('sortMode')) $('sortMode').addEventListener('change', function () {
       state.sort = this.value || 'default';
