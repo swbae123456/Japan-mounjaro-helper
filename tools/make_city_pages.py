@@ -295,8 +295,12 @@ main{padding:12px 14px 0}
 .lead b{color:var(--ink)}
 h3.sec{margin:22px 2px 8px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:center;gap:7px}
 h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
-.tbl-wrap{position:relative;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-.tbl-wrap::after{content:"";position:sticky;right:0;float:right;top:0;width:22px;height:1px;box-shadow:14px 0 22px 12px rgba(255,255,255,.96);pointer-events:none}
+.tbl-outer{position:relative}
+.tbl-outer::after{content:"";position:absolute;top:1px;right:1px;bottom:1px;width:26px;border-radius:0 15px 15px 0;
+  background:linear-gradient(to right,rgba(255,255,255,0),#fff 62%);pointer-events:none;
+  opacity:0;transition:opacity .18s}
+.tbl-outer.can-more::after{opacity:1}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
 table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
 table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
 table.cmp thead th{font-size:10px;color:var(--muted);font-weight:700;background:#f8fafb;position:sticky;top:0}
@@ -716,12 +720,12 @@ def build_city(slug, lang):
   <p class="lead">{esc(city['lead_ko' if lang == 'ko' else 'lead_en'])}</p>
 
   <h3 class="sec">{esc(table_title)} <small>{esc(table_sub)}</small></h3>
-  <div class="tbl-wrap">
+  <div class="tbl-outer"><div class="tbl-wrap">
     <table class="cmp">
       <thead><tr><th scope="col">{esc('클리닉' if lang == 'ko' else 'Clinic')}</th>{head_cells}</tr></thead>
       <tbody>{''.join(rows_html)}</tbody>
     </table>
-  </div>
+  </div></div>
   <p class="tbl-note">{table_note}{(' ' + esc(city['note_extra_ko'])) if lang == 'ko' and city.get('note_extra_ko') else (' ' + esc(city['note_extra_en'])) if lang == 'en' and city.get('note_extra_en') else ''}</p>
   <p class="tbl-note">{esc('표를 좌우로 넘기면 12.5mg·15mg까지 볼 수 있습니다.' if lang == 'ko' else 'Swipe the table to see 12.5 mg and 15 mg.')}</p>
   <div class="stripe">{''.join('<span class="chip-static">' + esc(x) + '</span>' for x in region_summary)}</div>
@@ -749,6 +753,25 @@ def build_city(slug, lang):
   <p class="foot">{foot}<br><a href="/privacy/">{esc(foot_link)}</a></p>
 </main>
 </div>
+<script>
+/* 가격표가 화면보다 넓을 때만 오른쪽 가장자리를 흐려 '옆으로 넘길 수 있음'을 알린다 */
+(function () {{
+  var wraps = document.querySelectorAll('.tbl-outer');
+  for (var i = 0; i < wraps.length; i++) {{
+    (function (w) {{
+      var sc = w.querySelector('.tbl-wrap');
+      if (!sc) return;
+      function upd() {{
+        var more = sc.scrollWidth - sc.clientWidth - sc.scrollLeft;
+        w.classList.toggle('can-more', more > 2);
+      }}
+      sc.addEventListener('scroll', upd, {{ passive: true }});
+      window.addEventListener('resize', upd);
+      upd();
+    }})(wraps[i]);
+  }}
+}})();
+</script>
 </body>
 </html>
 """

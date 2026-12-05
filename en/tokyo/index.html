@@ -80,8 +80,12 @@ main{padding:12px 14px 0}
 .lead b{color:var(--ink)}
 h3.sec{margin:22px 2px 8px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:center;gap:7px}
 h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
-.tbl-wrap{position:relative;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-.tbl-wrap::after{content:"";position:sticky;right:0;float:right;top:0;width:22px;height:1px;box-shadow:14px 0 22px 12px rgba(255,255,255,.96);pointer-events:none}
+.tbl-outer{position:relative}
+.tbl-outer::after{content:"";position:absolute;top:1px;right:1px;bottom:1px;width:26px;border-radius:0 15px 15px 0;
+  background:linear-gradient(to right,rgba(255,255,255,0),#fff 62%);pointer-events:none;
+  opacity:0;transition:opacity .18s}
+.tbl-outer.can-more::after{opacity:1}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
 table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
 table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
 table.cmp thead th{font-size:10px;color:var(--muted);font-weight:700;background:#f8fafb;position:sticky;top:0}
@@ -187,12 +191,12 @@ details.more .addr{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-heigh
   <p class="lead">Four Mounjaro clinics in Tokyo publish their self-pay prices. They sit in Kanda, Shinjuku, Ginza and Shibuya, so you can start with the one closest to where you stay. Every price below is the published one-month (4-pen), tax-included figure from the clinic&#x27;s own page.</p>
 
   <h3 class="sec">Published prices <small>1 month (4 pens), tax incl.</small></h3>
-  <div class="tbl-wrap">
+  <div class="tbl-outer"><div class="tbl-wrap">
     <table class="cmp">
       <thead><tr><th scope="col">Clinic</th><th scope="col">2.5mg</th><th scope="col">5mg</th><th scope="col">7.5mg</th><th scope="col">10mg</th><th scope="col">12.5mg</th><th scope="col">15mg</th></tr></thead>
       <tbody><tr><th scope="row">Silk Kanda</th><td class="min">¥8,000</td><td class="min">¥14,000</td><td class="min">¥22,000</td><td class="min">¥28,000</td><td class="min">¥34,000</td><td class="na">—</td></tr><tr><th scope="row">Silk Shinjuku</th><td class="min">¥8,000</td><td class="min">¥14,000</td><td class="min">¥22,000</td><td class="min">¥28,000</td><td class="min">¥34,000</td><td class="min">¥42,000</td></tr><tr><th scope="row">JapanNet Ginza</th><td>¥22,000</td><td>¥39,600</td><td>¥57,200</td><td>¥76,264</td><td>¥95,336</td><td class="na">—</td></tr><tr><th scope="row">Shibuya Shinsen</th><td>¥22,000</td><td>¥41,000</td><td>¥55,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr></tbody>
     </table>
-  </div>
+  </div></div>
   <p class="tbl-note">One-month (4-pen), tax-included prices published on each clinic's own page. <b>Bold</b> is the lowest published price among the 4 clinics in this city (a simple price comparison, not a recommendation); “—” means the published table has no such dose. Consultation fees and certificates are separate.</p>
   <p class="tbl-note">Swipe the table to see 12.5 mg and 15 mg.</p>
   <div class="stripe"><span class="chip-static">Book (official KireiPass)</span><span class="chip-static">Official booking / inquiry</span><span class="chip-static">Official page (24 h web booking)</span><span class="chip-static">Korean consult: 1</span></div>
@@ -320,5 +324,24 @@ details.more .addr{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-heigh
   <p class="foot">Informational helper · checked 2026-11<br>Not medical brokerage, booking agency or prescription drug advertising. Prescription eligibility and dosage are decided solely by the doctor who sees you.<br><a href="/privacy/">Privacy policy &amp; disclaimer</a></p>
 </main>
 </div>
+<script>
+/* 가격표가 화면보다 넓을 때만 오른쪽 가장자리를 흐려 '옆으로 넘길 수 있음'을 알린다 */
+(function () {
+  var wraps = document.querySelectorAll('.tbl-outer');
+  for (var i = 0; i < wraps.length; i++) {
+    (function (w) {
+      var sc = w.querySelector('.tbl-wrap');
+      if (!sc) return;
+      function upd() {
+        var more = sc.scrollWidth - sc.clientWidth - sc.scrollLeft;
+        w.classList.toggle('can-more', more > 2);
+      }
+      sc.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      upd();
+    })(wraps[i]);
+  }
+})();
+</script>
 </body>
 </html>

@@ -96,8 +96,12 @@ main{padding:12px 14px 0}
 .lead b{color:var(--ink)}
 h3.sec{margin:22px 2px 8px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:center;gap:7px}
 h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
-.tbl-wrap{position:relative;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-.tbl-wrap::after{content:"";position:sticky;right:0;float:right;top:0;width:22px;height:1px;box-shadow:14px 0 22px 12px rgba(255,255,255,.96);pointer-events:none}
+.tbl-outer{position:relative}
+.tbl-outer::after{content:"";position:absolute;top:1px;right:1px;bottom:1px;width:26px;border-radius:0 15px 15px 0;
+  background:linear-gradient(to right,rgba(255,255,255,0),#fff 62%);pointer-events:none;
+  opacity:0;transition:opacity .18s}
+.tbl-outer.can-more::after{opacity:1}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
 table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
 table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
 table.cmp thead th{font-size:10px;color:var(--muted);font-weight:700;background:#f8fafb;position:sticky;top:0}
@@ -203,12 +207,12 @@ details.more .addr{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-heigh
   <p class="lead">오사카에서 공개가를 게시한 마운자로 클리닉 3곳입니다. 심사이바시·우메다·스이타에 하나씩 있어, 난바나 우메다 일정이면 앞의 두 곳이 동선에 가깝습니다. 가격은 각 클리닉 공식 페이지의 1개월(4펜)·세금 포함 공개가입니다.</p>
 
   <h3 class="sec">공개가 비교표 <small>1개월(4펜)·세금 포함</small></h3>
-  <div class="tbl-wrap">
+  <div class="tbl-outer"><div class="tbl-wrap">
     <table class="cmp">
       <thead><tr><th scope="col">클리닉</th><th scope="col">2.5mg</th><th scope="col">5mg</th><th scope="col">7.5mg</th><th scope="col">10mg</th><th scope="col">12.5mg</th><th scope="col">15mg</th></tr></thead>
       <tbody><tr><th scope="row">츠와부키 스이타</th><td class="min">¥12,000</td><td class="min">¥18,000</td><td class="min">¥24,000</td><td class="min">¥30,000</td><td class="min">¥35,000</td><td class="min">¥41,000</td></tr><tr><th scope="row">라이트 우메다</th><td>¥14,000</td><td>¥21,000</td><td>¥29,000</td><td>¥37,000</td><td>¥44,000</td><td>¥52,000</td></tr><tr><th scope="row">대미회 심사이바시</th><td>¥17,800</td><td>¥32,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr></tbody>
     </table>
-  </div>
+  </div></div>
   <p class="tbl-note">각 클리닉 공식 페이지에 공개된 1개월(4펜)·세금 포함 가격입니다. <b>굵은 값</b>은 이 도시 3곳 중 가장 낮은 공개가(단순 가격 비교, 추천 아님)이며 ‘—’는 공개 가격표에 해당 용량이 없다는 뜻입니다. 진찰료·영문 증명서는 별도입니다. 대미회 심사이바시의 7.5mg·10mg은 온라인 진료 가격만 공개되어 있어, 내원 가격 자리에는 ‘—’로 두었습니다.</p>
   <p class="tbl-note">표를 좌우로 넘기면 12.5mg·15mg까지 볼 수 있습니다.</p>
   <div class="stripe"><span class="chip-static">공식 웹 예약(24시간)</span><span class="chip-static">공식 페이지(예약·문의)</span><span class="chip-static">공식 페이지(전화 예약)</span><span class="chip-static">한국어 진료·상담 0곳</span></div>
@@ -311,5 +315,24 @@ details.more .addr{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-heigh
   <p class="foot">정보 도우미 · 2026-11 확인 기준<br>의료기관 알선·예약 대행·의약품 광고가 아니며, 처방 여부와 용량은 현지 의사 판단에 따릅니다.<br><a href="/privacy/">개인정보처리방침 · 면책고지</a></p>
 </main>
 </div>
+<script>
+/* 가격표가 화면보다 넓을 때만 오른쪽 가장자리를 흐려 '옆으로 넘길 수 있음'을 알린다 */
+(function () {
+  var wraps = document.querySelectorAll('.tbl-outer');
+  for (var i = 0; i < wraps.length; i++) {
+    (function (w) {
+      var sc = w.querySelector('.tbl-wrap');
+      if (!sc) return;
+      function upd() {
+        var more = sc.scrollWidth - sc.clientWidth - sc.scrollLeft;
+        w.classList.toggle('can-more', more > 2);
+      }
+      sc.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      upd();
+    })(wraps[i]);
+  }
+})();
+</script>
 </body>
 </html>
