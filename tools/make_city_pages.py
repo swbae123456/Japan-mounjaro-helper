@@ -512,8 +512,8 @@ def build_city(slug, lang):
     korean = korean_rows(rows, {'full', 'staff'})
     if lang == 'ko':
         title = f"{city['ko']} 마운자로 클리닉 {n}곳 공개가 비교 — 진찰료·예약 경로"
-        desc = (f"{city['ko']}에서 마운자로를 처방하는 클리닉 {n}곳의 1개월(4펜) 공개가·진찰료·예약 경로·한국어 안내를 "
-                f"한 표로 비교. 2.5mg {yen(lo2[0])}~. 공식 공개가만 정리한 정보 도우미(알선·예약 대행 아님).")
+        desc = (f"{city['ko']} 마운자로 클리닉 {n}곳의 1개월(4펜) 공개가·진찰료·예약 경로를 한 표로. "
+                f"2.5mg {yen(lo2[0])}~. 공식 공개가만 정리한 정보 도우미(알선 아님).")
         og_title = f"{city['ko']} 마운자로 클리닉 {n}곳 — 공개가·진찰료·예약 비교"
         og_desc = f"{city['ko']} 클리닉 {n}곳의 공개가(1개월 4펜)·진찰료·예약 경로·한국어 안내. 2.5mg {yen(lo2[0])}~."
         tw_title = f"{city['ko']} 마운자로 클리닉 {n}곳 비교 — 가격·예약"
@@ -550,8 +550,8 @@ def build_city(slug, lang):
         region_summary = sorted({c['bookingLabel'][lang] for c in rows}) + [f"한국어 진료·상담 {len(korean)}곳"]
     else:
         title = f"{city['en']} Mounjaro clinics: {n} prices, fees, booking routes"
-        desc = (f"Published one-month (4-pen) Mounjaro prices at {n} clinics in {city['en']}, with consultation "
-                f"fees, booking routes and Korean-language support in one table. From {yen(lo2[0])}. Information only.")
+        desc = (f"Published one-month (4-pen) Mounjaro prices at {n} {city['en']} clinics, with consultation "
+                f"fees, booking routes and Korean-language support. From {yen(lo2[0])}.")
         og_title = f"{city['en']} Mounjaro clinics — {n} prices compared"
         og_desc = f"Published self-pay prices, consultation fees and booking routes at {n} clinics in {city['en']}."
         tw_title = f"{city['en']} Mounjaro clinics — prices & booking"
