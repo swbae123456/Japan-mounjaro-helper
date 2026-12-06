@@ -457,7 +457,7 @@ def cross_tool(slug, lang):
     title = '같은 도시의 다른 도구' if lang == 'ko' else 'Same city, other tools'
     head = f"{city['ko']} 하나로 보기" if lang == 'ko' else f"Plan {city['en']} in one place"
     return (f'<nav class="xtool" aria-label="{esc(title)}">\n'
-            f'  <h3 class="sec">{esc(title)} <small>{esc(head)}</small></h3>\n'
+            f'  <h3 class="sec">{esc(title)} <small>· {esc(head)}</small></h3>\n'
             f'  <div class="xt-grid">{"".join(cards)}</div>\n'
             f'</nav>\n')
 
