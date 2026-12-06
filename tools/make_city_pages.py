@@ -59,13 +59,6 @@ CITIES = {
         'stat3_ko': ('한국어 진료·상담', '1곳'), 'stat3_en': ('Korean consult', '1'),
         'kicker_ko': '간다 · 신주쿠 · 긴자 · 시부야',
         'kicker_en': 'Kanda · Shinjuku · Ginza · Shibuya',
-        'lead_ko': ('도쿄에서 공개가를 게시한 마운자로 클리닉 4곳입니다. 간다·신주쿠·긴자·시부야로 '
-                    '지역이 나뉘어 있어, 머무는 곳에서 가까운 클리닉을 먼저 볼 수 있습니다. '
-                    '아래 가격은 각 클리닉 공식 페이지에 공개된 1개월(4펜)·세금 포함 가격입니다.'),
-        'lead_en': ('Four Mounjaro clinics in Tokyo publish their self-pay prices. They sit in Kanda, '
-                    'Shinjuku, Ginza and Shibuya, so you can start with the one closest to where you stay. '
-                    'Every price below is the published one-month (4-pen), tax-included figure from the '
-                    "clinic's own page."),
         'checks_ko': [
             '도쿄실크클리닉(간다·신주쿠)은 전날 20:00(JST) 이후 취소·변경이나 15분 이상 지각에 5,500엔이 붙습니다.',
             '재팬넷클리닉은 일본 주소가 확인되지 않으면 영문 처방전(7,370엔)이 필수라, 비거주자는 초진료와 합쳐 11,000엔이 약값과 별도로 듭니다.',
@@ -90,13 +83,6 @@ CITIES = {
         'note_extra_en': 'Daibikai Shinsaibashi publishes online-consultation prices only for 7.5 mg and 10 mg, so those in-clinic cells show “—”.',
         'kicker_ko': '심사이바시 · 우메다 · 스이타',
         'kicker_en': 'Shinsaibashi · Umeda · Suita',
-        'lead_ko': ('오사카에서 공개가를 게시한 마운자로 클리닉 3곳입니다. 심사이바시·우메다·스이타에 '
-                    '하나씩 있어, 난바나 우메다 일정이면 앞의 두 곳이 동선에 가깝습니다. '
-                    '가격은 각 클리닉 공식 페이지의 1개월(4펜)·세금 포함 공개가입니다.'),
-        'lead_en': ('Three Mounjaro clinics in Osaka publish their self-pay prices: one each in '
-                    'Shinsaibashi, Umeda and Suita. Shinsaibashi and Umeda sit closest to a Namba or '
-                    'Umeda itinerary. Prices are the published one-month (4-pen), tax-included '
-                    'figures from each clinic.'),
         'checks_ko': [
             '대미회클리닉은 7.5mg·10mg의 내원 가격을 공개하지 않고 온라인 진료 금액만 표기합니다(4개 54,000엔 / 66,000엔).',
             '라이트클리닉 오사카는 진찰료 무료로 안내하지만, 같은 페이지에 ‘약제 처방만 받는 경우 복약 상담료 11,000엔(InBody 포함)’ 표기가 있습니다.',
@@ -119,13 +105,6 @@ CITIES = {
         'stat3_ko': ('한국어 안내', '2곳'), 'stat3_en': ('Korean support', '2'),
         'kicker_ko': '텐진',
         'kicker_en': 'Tenjin',
-        'lead_ko': ('후쿠오카에서 공개가를 게시한 마운자로 클리닉 2곳입니다. 둘 다 텐진에 있고 한국어 '
-                    '안내가 있습니다. 폰타나클리닉은 대마도(쓰시마) 냉장 배송도 안내합니다. '
-                    '가격은 각 클리닉 공식 페이지의 1개월(4펜)·세금 포함 공개가입니다.'),
-        'lead_en': ('Two Mounjaro clinics in Fukuoka publish their self-pay prices. Both are in Tenjin '
-                    'and both offer Korean-language support; Fontana Clinic also describes chilled '
-                    'delivery to Tsushima. Prices are the published one-month (4-pen), tax-included '
-                    'figures from each clinic.'),
         'checks_ko': [
             '모데나클리닉 텐진본원은 마운자로 예약을 공식 LINE으로만 받습니다(WEB·전화·메일 예약 불가).',
             '모데나는 1회 진료당 원칙 3개월분까지이고, 보냉백은 3펜 이상 무료·1~2펜 220엔입니다.',
@@ -285,18 +264,20 @@ html[lang="en"] .brand h1{font-size:15.5px;letter-spacing:-.035em}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 16px 0;font-size:11px;color:var(--muted)}
 .crumb a{color:var(--brand-2);font-weight:600}
 .crumb i{font-style:normal;color:#b6c4c0}
-main{padding:12px 14px 0}
-.hero{background:linear-gradient(158deg,#10837a 0%,#0f766e 46%,#0b5d56 100%);border-radius:var(--radius);padding:17px 16px 15px;color:#fff;box-shadow:0 10px 26px rgba(11,93,86,.22)}
+main{padding:10px 14px 0}
+.hero{background:linear-gradient(158deg,#10837a 0%,#0f766e 46%,#0b5d56 100%);border-radius:var(--radius);padding:12px 15px 11px;color:#fff;box-shadow:0 10px 26px rgba(11,93,86,.22)}
 .hero-pill{display:inline-flex;align-items:center;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.22);color:#eafaf6;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;line-height:1.1}
-.hero h2{margin:10px 0 0;font-size:21px;line-height:1.28;letter-spacing:-.045em;font-weight:800;color:#fff}
-.hero-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:rgba(236,253,245,.88);letter-spacing:-.015em}
-.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
-.stat{background:#0b5d56;border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:9px 9px 10px;min-width:0}
+.hero h2{margin:7px 0 0;font-size:20.5px;line-height:1.26;letter-spacing:-.045em;font-weight:800;color:#fff}
+.hero-sub{margin:4px 0 0;font-size:12px;line-height:1.42;color:rgba(236,253,245,.88);letter-spacing:-.015em}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.stat{background:#0b5d56;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:7px 8px 8px;min-width:0}
 .stat span{display:block;font-size:10.5px;font-weight:600;color:rgba(209,250,229,.78);line-height:1.3}
 .stat strong{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
 .lead{margin:12px 2px 0;font-size:13px;line-height:1.72;color:var(--ink-2);letter-spacing:-.015em}
 .lead b{color:var(--ink)}
+.points{margin:8px 2px 0;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.45}
 h3.sec{margin:22px 2px 8px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:center;gap:7px}
+h3.sec.first{margin-top:14px}
 h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 .tbl-outer{position:relative}
 .tbl-outer::after{content:"";position:absolute;top:1px;right:1px;bottom:1px;width:26px;border-radius:0 15px 15px 0;
@@ -762,9 +743,9 @@ def build_city(slug, lang):
       <div class="stat"><span>{esc(stat_labels[2])}</span><strong>{stat3}</strong></div>
     </div>
   </section>
-  <p class="lead">{esc(city['lead_ko' if lang == 'ko' else 'lead_en'])}</p>
+  <p class="points">{esc('1개월(4펜) · 세금 포함 공개가 · 지도' if lang == 'ko' else 'One-month (4-pen) · tax included · map')}</p>
 
-  <h3 class="sec">{esc(table_title)} <small>{esc(table_sub)}</small></h3>
+  <h3 class="sec first">{esc(table_title)} <small>{esc(table_sub)}</small></h3>
   <div class="tbl-outer"><div class="tbl-wrap">
     <table class="cmp">
       <thead><tr><th scope="col">{esc('클리닉' if lang == 'ko' else 'Clinic')}</th>{head_cells}</tr></thead>
