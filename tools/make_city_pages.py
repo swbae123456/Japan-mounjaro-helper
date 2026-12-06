@@ -367,6 +367,14 @@ details.more .addr{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-heigh
 .foot{margin:22px 4px 0;font-size:10.5px;color:var(--muted);line-height:1.7}
 .foot a{color:var(--brand-2);font-weight:700}
 .cta-box a svg{width:15px;height:15px;flex:0 0 auto}
+/* 같은 도시 다른 도구 카드 */
+.xtool{margin-top:18px}
+.xt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xt-card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 22px rgba(15,23,42,.06);text-decoration:none;color:var(--ink)}
+.xt-card .xt-ico{display:block;font-size:17px;line-height:1.2}
+.xt-card b{display:block;margin-top:3px;font-size:12.5px;letter-spacing:-.02em;color:var(--ink)}
+.xt-card em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.45;color:var(--muted);font-weight:600}
+.xt-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 """
 
@@ -421,6 +429,39 @@ def lang_router(slug):
 </script>""".replace('SLUG', slug)
 
 
+XT_TOOLS = [
+    ('shopping', '\U0001F6D2', '쇼핑', 'Shop', '매장 · 인기템 가격 · 면세', 'shops, prices, tax-free'),
+    ('jmh', '\U0001F489', '마운자로', 'Mounjaro', '클리닉 공개가 · 진찰료', 'clinic prices, fees'),
+    ('whisky', '\U0001F943', '위스키', 'Whisky', '리쿼샵 · 2L·US$400', 'shops, 2 L / US$400'),
+    ('pokemon-cards', '\U0001F0CF', '포켓몬', 'Cards', '카드숍 · PSA 시세', 'card shops, PSA prices'),
+]
+
+
+def cross_tool(slug, lang):
+    """Same city, other tools — the link ring between the four city guides."""
+    city = CITIES[slug]
+    cards = []
+    for key, ico, ko, en, sub_ko, sub_en in XT_TOOLS:
+        if key == 'jmh':
+            continue
+        if lang == 'en':
+            href = '/' + key + '/en/' + slug + '/'
+            label = city['en'] + ' ' + en
+            sub = sub_en
+        else:
+            href = '/' + key + '/' + slug + '/'
+            label = city['ko'] + ' ' + ko
+            sub = sub_ko
+        cards.append(f'<a class="xt-card" href="{href}"><span class="xt-ico" aria-hidden="true">{ico}</span>'
+                     f'<b>{esc(label)}</b><em>{esc(sub)}</em></a>')
+    title = '같은 도시의 다른 도구' if lang == 'ko' else 'Same city, other tools'
+    head = f"{city['ko']} 하나로 보기" if lang == 'ko' else f"Plan {city['en']} in one place"
+    return (f'<nav class="xtool" aria-label="{esc(title)}">\n'
+            f'  <h3 class="sec">{esc(title)} <small>{esc(head)}</small></h3>\n'
+            f'  <div class="xt-grid">{"".join(cards)}</div>\n'
+            f'</nav>\n')
+
+
 def json_ld(slug, lang, rows, meta, faqs):
     ko_url = f'{ORIGIN}/{slug}/'
     en_url = f'{ORIGIN}/en/{slug}/'
@@ -450,7 +491,7 @@ def json_ld(slug, lang, rows, meta, faqs):
         'name': meta['title'],
         'description': meta['desc'],
         'inLanguage': 'ko' if lang == 'ko' else 'en',
-        'dateModified': '2026-12-05',
+        'dateModified': '2026-12-06',
         'isPartOf': {'@type': 'WebSite', 'name': SITE if lang == 'ko' else SITE_EN, 'url': ORIGIN + '/'},
         'publisher': {'@type': 'Organization', 'name': 'jpsave.com', 'url': 'https://jpsave.com/'},
         'about': {'@type': 'Thing', 'name': 'Mounjaro (tirzepatide) self-pay clinics in Japan'},
@@ -644,6 +685,7 @@ def build_city(slug, lang):
     switch_ko_cls = 'lang-btn' if lang == 'en' else 'lang-btn is-active'
     switch_en_cls = 'lang-btn is-active' if lang == 'en' else 'lang-btn'
     ld = json_ld(slug, lang, rows, meta, faqs)
+    xtool = cross_tool(slug, lang)
 
     stat1 = yen(lo2[0]) + '~'
     stat2 = (yen(lo5[0]) + '~') if lo5 else ('—' if lang == 'ko' else '—')
@@ -753,7 +795,7 @@ def build_city(slug, lang):
     <div class="row">{''.join(nav_items)}</div>
   </nav>
 
-  <p class="foot">{foot}<br><a href="/privacy/">{esc(foot_link)}</a></p>
+{xtool}  <p class="foot">{foot}<br><a href="/privacy/">{esc(foot_link)}</a></p>
 </main>
 </div>
 <script>
