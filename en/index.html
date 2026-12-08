@@ -1576,6 +1576,8 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
   <footer class="app-foot">
     <p id="footKo" data-lang-only="ko" hidden="">정보 도우미 프로토타입 · 2026-11 확인 기준<br>의료기관 알선·예약 대행·의약품 광고가 아니며, 처방 여부와 용량은 현지 의사 판단에 따릅니다.</p>
     <p id="footEn" data-lang-only="en">Informational prototype · checked 2026-11<br>Not medical brokerage, booking agency or prescription drug advertising. Prescription eligibility and dosage are decided solely by the doctor who sees you in Japan.</p>
+    <p class="foot-policy" data-lang-only="ko" hidden=""><a href="/guides/en/">도시별 가이드 24페이지 (쇼핑·위스키·포켓몬)</a></p>
+    <p class="foot-policy" data-lang-only="en"><a href="/guides/en/">All 24 city guides (shopping, whisky, cards)</a></p>
     <p class="foot-policy" data-lang-only="ko" hidden=""><a href="/privacy/">개인정보처리방침 · 면책고지</a></p>
     <p class="foot-policy" data-lang-only="en"><a href="/privacy/">Privacy policy &amp; disclaimer</a></p>
   </footer>
@@ -2365,7 +2367,7 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
   }
   /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
-  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/guides/': 1 };
   function localizeSiteLinks() {
     if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
     var as = document.querySelectorAll('a[href]'), host = location.hostname;
