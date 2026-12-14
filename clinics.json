@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "verified": "2026-11",
-  "note": "Clinic data for the Japan Mounjaro visit helper. Every price, address and hours entry was checked on the clinic's own official page in 2026-11. Prices are self-pay (not covered by Japanese health insurance) and tax included unless stated. This file is fetched at runtime by index.html; the same data is embedded there as a file:// / offline fallback.",
+  "verified": "2026-12",
+  "note": "Clinic data for the Japan Mounjaro visit helper. Every price, address and hours entry was checked on the clinic's own official page in 2026-11 and re-checked weekly since (latest 2026-12-14). Prices are self-pay (not covered by Japanese health insurance) and tax included unless stated. This file is fetched at runtime by index.html; the same data is embedded there as a file:// / offline fallback.",
   "clinics": [
     {
       "id": "silk_kanda",
@@ -55,17 +55,17 @@
           "m3": 94200
         },
         "10": {
-          "m1": 44800,
-          "m3": 129600
+          "m1": 34800,
+          "m3": 103800
         },
         "12.5": {
-          "m1": 57500,
-          "m3": 166200
+          "m1": 42600,
+          "m3": 127200
         }
       },
       "priceNote": {
-        "ko": "내원(클리닉) 처방 기준 · 세금 포함. 1개월=4펜. 공식 가격표는 처방 기간에 따라 1개월당 금액이 다릅니다 — 1~2개월분 10,700엔, 3~5개월분 10,300엔, 6개월분부터 10,000엔(2.5mg 기준). 3개월 가격은 3~5개월분 월액 × 3으로 계산했습니다. 2026-12-07 확인, 2026년 12월 공급 제한에 따른 가격 개정으로 이전 확인가(1개월 8,000엔·3개월 22,500엔)에서 인상되었습니다. 15mg은 간다점 취급 없음(신주쿠점만).",
-        "en": "In-clinic prescription, tax included. 1 month = 4 pens. The official table charges a different monthly rate by course length — ¥10,700 for 1–2 months, ¥10,300 for 3–5 months and ¥10,000 from 6 months (2.5 mg basis). The 3-month figure is the 3–5 month monthly rate × 3. Checked 7 Dec 2026; a December 2026 revision caused by supply limits raised the earlier checked price (¥8,000 for 1 month, ¥22,500 for 3 months). 15 mg is not stocked at Kanda (Shinjuku only)."
+        "ko": "내원(클리닉) 처방 기준 · 세금 포함. 1개월=4펜. 공식 가격표는 처방 기간에 따라 1개월당 금액이 다릅니다 — 1~2개월분 10,700엔, 3~5개월분 10,300엔, 6개월분부터 10,000엔(2.5mg 기준). 3개월 가격은 3~5개월분 월액 × 3으로 계산했습니다. 2026-12-14 확인: 10mg·12.5mg·15mg이 12/07 확인가(10mg 44,800·12.5mg 57,500·15mg 73,000엔)에서 인하되어 34,800·42,600·51,600엔이 되었고 2.5·5·7.5mg은 그대로입니다. 15mg은 간다점 취급 없음(신주쿠점만).",
+        "en": "In-clinic prescription, tax included. 1 month = 4 pens. The official table charges a different monthly rate by course length — ¥10,700 for 1–2 months, ¥10,300 for 3–5 months and ¥10,000 from 6 months (2.5 mg basis). The 3-month figure is the 3–5 month monthly rate × 3. Checked 14 Dec 2026: 10 mg, 12.5 mg and 15 mg were lowered from the 7 Dec figures (¥44,800 / ¥57,500 / ¥73,000) to ¥34,800 / ¥42,600 / ¥51,600 for one month, while 2.5, 5 and 7.5 mg are unchanged. 15 mg is not stocked at Kanda (Shinjuku only)."
       },
       "consultFee": 0,
       "consultNote": {
@@ -105,7 +105,7 @@
           "Up to 6 months per prescription by default (7+ months only at the doctor's discretion, maximum 12 months)"
         ]
       },
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "silk_shinjuku",
@@ -159,21 +159,21 @@
           "m3": 94200
         },
         "10": {
-          "m1": 44800,
-          "m3": 129600
+          "m1": 34800,
+          "m3": 103800
         },
         "12.5": {
-          "m1": 57500,
-          "m3": 166200
+          "m1": 42600,
+          "m3": 127200
         },
         "15": {
-          "m1": 73000,
-          "m3": 210600
+          "m1": 51600,
+          "m3": 153600
         }
       },
       "priceNote": {
-        "ko": "내원(클리닉) 처방 기준 · 세금 포함. 1개월=4펜. 공식 가격표는 처방 기간에 따라 1개월당 금액이 다릅니다 — 1~2개월분 10,700엔, 3~5개월분 10,300엔, 6개월분부터 10,000엔(2.5mg 기준). 3개월 가격은 3~5개월분 월액 × 3으로 계산했습니다. 2026-12-07 확인, 2026년 12월 공급 제한에 따른 가격 개정으로 이전 확인가에서 인상되었습니다. 15mg은 신주쿠점만 취급.",
-        "en": "In-clinic prescription, tax included. 1 month = 4 pens. The official table charges a different monthly rate by course length — ¥10,700 for 1–2 months, ¥10,300 for 3–5 months and ¥10,000 from 6 months (2.5 mg basis). The 3-month figure is the 3–5 month monthly rate × 3. Checked 7 Dec 2026; a December 2026 revision caused by supply limits raised the earlier checked price. 15 mg is stocked only at Shinjuku."
+        "ko": "내원(클리닉) 처방 기준 · 세금 포함. 1개월=4펜. 공식 가격표는 처방 기간에 따라 1개월당 금액이 다릅니다 — 1~2개월분 10,700엔, 3~5개월분 10,300엔, 6개월분부터 10,000엔(2.5mg 기준). 3개월 가격은 3~5개월분 월액 × 3으로 계산했습니다. 2026-12-14 확인: 10mg·12.5mg·15mg이 12/07 확인가(10mg 44,800·12.5mg 57,500·15mg 73,000엔)에서 인하되어 34,800·42,600·51,600엔이 되었고 2.5·5·7.5mg은 그대로입니다. 15mg은 신주쿠점만 취급합니다.",
+        "en": "In-clinic prescription, tax included. 1 month = 4 pens. The official table charges a different monthly rate by course length — ¥10,700 for 1–2 months, ¥10,300 for 3–5 months and ¥10,000 from 6 months (2.5 mg basis). The 3-month figure is the 3–5 month monthly rate × 3. Checked 14 Dec 2026: 10 mg, 12.5 mg and 15 mg were lowered from the 7 Dec figures (¥44,800 / ¥57,500 / ¥73,000) to ¥34,800 / ¥42,600 / ¥51,600 for one month, while 2.5, 5 and 7.5 mg are unchanged. 15 mg is not stocked at Kanda (Shinjuku only)."
       },
       "consultFee": 0,
       "consultNote": {
@@ -213,7 +213,7 @@
           "Up to 6 months per prescription by default (7+ months only at the doctor's discretion)"
         ]
       },
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "japannet_ginza",
@@ -233,8 +233,8 @@
       },
       "address": "〒104-0061 東京都中央区銀座8-9-7 HULIC & New GINZA 8 11F",
       "hours": {
-        "ko": "매일 10:00~20:40 · 연중무휴 · 예약 우선, 예약 없이 방문 가능",
-        "en": "Daily 10:00–20:40 · open all year · booking first, walk-ins accepted"
+        "ko": "매일 10:00~20:40 · 연중무휴 · 12/14 18시부터 예약 방문·원내수령 재개, 12/24부터 예약 없이 방문 가능",
+        "en": "Daily 10:00–20:40 · open all year · booked visits and in-clinic pickup resume 14 Dec 2026 18:00; walk-ins from 24 Dec 2026"
       },
       "phone": "080-4300-8569",
       "phoneNote": {
@@ -275,15 +275,15 @@
           "m3": 166540
         }
       },
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-14",
       "priceNote": {
-        "ko": "1펜 단위 가격(2.5mg 5,500엔·5mg 9,900엔·7.5mg 14,300엔 등)의 4펜 환산과 3개월 플랜 월액 기준. 3개월 플랜이 1펜 단위보다 저렴합니다. 15mg은 2026-11-27 확인 시 가격표·재고 안내에 추가되었습니다(3개월 12펜 200,673엔 = 3개월 플랜 월액 66,891엔, 1개월 단독 가격은 미표기). 한국어 본문에는 취급 5종으로 적혀 있어 예약 시 확인이 필요합니다.",
-        "en": "Based on per-pen prices (2.5 mg ¥5,500, 5 mg ¥9,900, 7.5 mg ¥14,300 and so on) converted to 4 pens, and on the monthly rate of the 3-month plan. The 3-month plan costs less than buying pen by pen. 15 mg was added to the price table and the stock note when checked on 27 Nov 2026 (¥200,673 for 12 pens = ¥66,891 a month on the 3-month plan; no standalone 1-month price is listed). The Korean body text still says five doses are handled, so confirm when booking."
+        "ko": "월별 플랜 3개월의 월액 × 3(세금 포함) 기준입니다. 2026-12-14 확인. 같은 페이지에 ‘마운자로 3개월 요금’ 표가 따로 실려 있는데 12펜 3개월 약값이 2.5mg 46,688엔·5mg 99,333엔·7.5mg 115,830엔·10mg 127,710엔·12.5mg 163,350엔·15mg 184,140엔으로 위 월별 플랜 합계와 금액이 서로 맞지 않습니다(2.5·5mg은 그 표가 더 비쌉니다). 실제 결제 금액은 예약 전에 확인해야 합니다. 1펜 단위 가격 표기는 12/14 페이지에서 보이지 않아 1개월 값은 이전 확인값을 유지했습니다. 15mg은 3개월 플랜 월액 66,891엔 기준입니다.",
+        "en": "Based on the monthly rate of the 3-month plan × 3, tax included; checked 14 Dec 2026. The same page carries a separate ‘3-month price’ table whose 12-pen drug cost is ¥46,688 (2.5 mg), ¥99,333 (5 mg), ¥115,830 (7.5 mg), ¥127,710 (10 mg), ¥163,350 (12.5 mg) and ¥184,140 (15 mg), which does not agree with the monthly-plan totals above (for 2.5 and 5 mg that table is dearer). Confirm the actual amount before booking. Per-pen prices are no longer shown, so the 1-month figures keep the earlier checked values. The 15 mg 3-month figure is the monthly plan at ¥66,891 a month."
       },
-      "consultFee": 3630,
+      "consultFee": 7260,
       "consultNote": {
-        "ko": "초진료 3,630엔(세금 포함) · 재진 1,500엔",
-        "en": "First visit ¥3,630 (tax incl.) · follow-up ¥1,500"
+        "ko": "초진 진찰료 7,260엔(세금 포함) · 재진 3,630엔 — 12/14 확인 시 초진료가 3,630엔에서 7,260엔으로 인상",
+        "en": "First visit ¥7,260 (tax incl.) · follow-up ¥3,630 — the first-visit fee rose from ¥3,630 to ¥7,260 (checked 14 Dec 2026)"
       },
       "cancel": {
         "ko": "공식 페이지에 취소 수수료 별도 표기 확인되지 않음(예약 시 확인)",
@@ -298,24 +298,28 @@
         "ko": {
           "level": "full",
           "label": "한국어 진료",
-          "detail": "한국인 대표원장이 한국어로 진료·상담, 접수·안내도 한국어. 호텔 배송 3,300엔, 결제는 한국 발급 카드·카카오뱅크 계좌이체·카카오페이 가능."
+          "detail": "한국인 대표원장이 한국어로 진료·상담, 접수·안내도 한국어. 호텔 배송 3,300엔. 결제는 일본 발급 카드만 되고 한국 발급 카드는 사용할 수 없습니다(한국씨티은행 계좌 입금·카카오페이 송금은 가능)."
         },
         "en": {
           "level": "full",
           "label": "Korean / Japanese / English consultation",
-          "detail": "The official page states consultations are available in Korean, Japanese and English; the director is Korean-speaking and reception is in Korean. Hotel delivery ¥3,300. Payment by Korean-issued card, KakaoBank transfer or KakaoPay is possible."
+          "detail": "The official page states consultations are available in Korean, Japanese and English; the director is Korean-speaking and reception is in Korean. Hotel delivery ¥3,300. Only Japan-issued cards are accepted — Korean-issued cards no longer work; a Citibank Korea account transfer or KakaoPay remittance is still possible."
         }
       },
       "notes": {
         "ko": [
-          "일본 주소가 확인되지 않으면 영문 처방전 발행료가 필수로 붙습니다",
-          "비거주자는 처방 시 초진료 + 영문 처방전 = 11,000엔(세금 포함, 약값 별도)",
-          "2026-12-07 기준 재고·예약 안내: 10·12.5·15mg 재고 있음, 5·7.5mg은 12/7 17시 이후 재입고 예정, 2.5mg은 신규 입고 예정 없음 · 2.5mg 단독과 2.5mg 2개월 포함 플랜은 신규 예약 중지"
+          "일본 주소가 확인되지 않으면 영문 처방전 발행료 7,370엔이 필수로 붙습니다(초진 진찰료 포함 합계 14,630엔, 약값 별도)",
+          "2026-12-14 확인: 12/14 18시부터 긴자 원내수령·대면진료 재개(호텔 배송은 12/25 수령분부터), 12/24부터는 예약 없이 방문 가능",
+          "재고·예약: 2.5·5·7.5·10·15mg 예약 가능, 12.5mg은 예약 마감(입고 예정 미정) · 용량은 예약 시 고를 수 없고 당일 재고에 따라 결정",
+          "대마도(쓰시마) 우체국·영업소·숙소로의 발송은 일시 중단",
+          "결제: 한국 발급 카드 불가 · 일본 발급 카드, 한국씨티은행 계좌 입금, 카카오페이 송금만 가능"
         ],
         "en": [
-          "If a Japanese address cannot be verified, the English prescription fee is mandatory",
-          "Non-residents: first-visit fee + English prescription = ¥11,000 (tax incl.; drug cost separate)",
-          "Stock/booking note as of 7 Dec 2026: 10, 12.5 and 15 mg in stock; 5 and 7.5 mg due back after 17:00 on 7 Dec; 2.5 mg has no new delivery scheduled, and new bookings for 2.5 mg alone or plans that include two 2.5 mg months are suspended"
+          "If a Japanese address cannot be verified, the English prescription fee of ¥7,370 is mandatory (¥14,630 with the first-visit fee; drug cost separate)",
+          "Checked 14 Dec 2026: in-clinic pickup and in-person visits resume at Ginza from 18:00 on 14 Dec (hotel delivery from 25 Dec); walk-ins from 24 Dec",
+          "Stock/booking: 2.5, 5, 7.5, 10 and 15 mg bookable; 12.5 mg is closed for booking (no delivery date) · the dose cannot be chosen when booking and depends on that day’s stock",
+          "Shipping to post offices, Yamato offices or hotels on Tsushima is suspended",
+          "Payment: Korean-issued cards are not accepted · only Japan-issued cards, a Citibank Korea account transfer or a KakaoPay remittance"
         ]
       }
     },
@@ -383,10 +387,10 @@
           "m3": 202800
         }
       },
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-14",
       "priceNote": {
-        "ko": "1개월(4펜) 공개 가격 기준 · 세금 포함. 다개월 할인은 공식 페이지에 별도 표기 없어 월액 × 개월로 계산. 2026-12-07 확인, 2026년 12월 공급 제한에 따른 가격 개정으로 이전 확인가(2.5mg 12,500엔·5mg 22,800엔)에서 인상되었습니다. 2026-12-04부터 마운자로 신규 예약·보관 접수 중지(기존 확정 예약은 유효). 같은 성분의 젭바운드도 같은 가격으로 취급합니다.",
-        "en": "Based on the published 1-month (4-pen) price, tax included. No multi-month discount is stated, so longer courses are calculated as the monthly price × months. Checked 7 Dec 2026; a December 2026 revision caused by supply limits raised the earlier checked price (2.5 mg ¥12,500, 5 mg ¥22,800). New Mounjaro bookings and reservations on hold have been suspended since 4 Dec 2026 (confirmed bookings stay valid). The same-ingredient Zepbound is sold at the same prices."
+        "ko": "1개월(4펜) 공개 가격 기준 · 세금 포함. 다개월 할인은 공식 페이지에 별도 표기 없어 월액 × 개월로 계산. 2026-12-07 확인, 2026년 12월 공급 제한에 따른 가격 개정으로 이전 확인가(2.5mg 12,500엔·5mg 22,800엔)에서 인상되었습니다. 2026-12-04부터 마운자로 신규 예약·보관 접수 중지(기존 확정 예약은 유효). 같은 성분의 젭바운드도 같은 가격으로 취급합니다. 2026-12-14 확인: 1펜 단위 가격(2.5mg 5,000·5mg 9,400·7.5mg 12,600·10mg 14,600·12.5mg 16,400·15mg 18,600엔)도 함께 게시되어 있습니다. 마운자로 신규 예약은 공식 LINE 자동예약(예약 Bot)으로 불규칙하게 재개 중이고, 젭바운드는 12/07부터 신규 예약을 받지 않습니다.",
+        "en": "Based on the published 1-month (4-pen) price, tax included. No multi-month discount is stated, so longer courses are calculated as the monthly price × months. Checked 7 Dec 2026; a December 2026 revision caused by supply limits raised the earlier checked price (2.5 mg ¥12,500, 5 mg ¥22,800). New Mounjaro bookings and reservations on hold have been suspended since 4 Dec 2026 (confirmed bookings stay valid). The same-ingredient Zepbound is sold at the same prices. Checked 14 Dec 2026: per-pen prices are listed too (2.5 mg ¥5,000, 5 mg ¥9,400, 7.5 mg ¥12,600, 10 mg ¥14,600, 12.5 mg ¥16,400, 15 mg ¥18,600). New Mounjaro bookings are reopening irregularly through the official LINE booking bot, and Zepbound has taken no new bookings since 7 Dec."
       },
       "consultFee": 0,
       "consultNote": {
@@ -420,14 +424,14 @@
           "예약 없이 방문하면 마운자로 처방 불가",
           "1회 진료당 원칙 3개월분까지 · 보냉백은 3펜 이상 무료, 1~2펜 220엔",
           "국외 반출 통관 책임은 본인 · 클리닉은 보증하지 않음",
-          "2026-12-04부터 마운자로 신규 예약·보관 접수 중지 · 기존 확정 예약은 유효"
+          "2026-12-04부터 마운자로 신규 예약·보관 접수 중지 · 기존 확정 예약은 유효 · 12/14 확인 시 공식 LINE 예약 Bot으로 불규칙하게 재개 중, 젭바운드는 12/07부터 신규 예약 중지"
         ],
         "en": [
           "Mounjaro appointments only through the official LINE (no web, phone or email booking)",
           "Without a booking, Mounjaro cannot be prescribed",
           "As a rule up to 3 months per visit · cold bag free for 3+ pens, ¥220 for 1–2 pens",
           "Clearing your own country's customs is your responsibility; the clinic does not guarantee it",
-          "New Mounjaro bookings and reservations on hold suspended from 4 Dec 2026; confirmed bookings stay valid"
+          "New Mounjaro bookings and reservations on hold suspended from 4 Dec 2026; confirmed bookings stay valid · as of 14 Dec they are reopening irregularly through the official LINE booking bot, and Zepbound has taken no new bookings since 7 Dec"
         ]
       }
     },
@@ -457,12 +461,12 @@
         "ko": "카카오톡 ID: fontanaclinic",
         "en": "KakaoTalk ID: fontanaclinic"
       },
-      "bookingUrl": "https://fontana-clinic.jp/kr/",
+      "bookingUrl": "https://reservation.medical-force.com/c/93b002d38f2f477280d052a1808de90a",
       "bookingLabel": {
-        "ko": "공식 예약·상담(한국어)",
-        "en": "Official booking / Korean support"
+        "ko": "공식 웹 예약",
+        "en": "Official web booking"
       },
-      "officialUrl": "https://fontana-clinic.jp/kr/",
+      "officialUrl": "https://fontana-clinic.jp/",
       "localUrl": "",
       "localLabel": {
         "ko": "한국어 안내",
@@ -496,8 +500,8 @@
         }
       },
       "priceNote": {
-        "ko": "내원 수령 1개월(4펜) 기준 · 세금 포함 · 진찰료 0. 온라인 진료 후 배송은 약값 + 2,500엔(일본 국내 배송비 + 일·영 처방전 발급 포함).",
-        "en": "In-clinic pickup, 1 month (4 pens), tax included, consultation ¥0. Online consultation with delivery is drug cost + ¥2,500 (domestic shipping plus a Japanese/English prescription)."
+        "ko": "내원 수령 1개월(4펜) 기준 · 세금 포함 · 진찰료 0. 온라인 진료 후 배송은 약값 + 2,500엔(일본 국내 배송비 + 일·영 처방전 발급 포함). 2026-12-14 확인: 공식 페이지가 사라져(404) 가격을 다시 확인할 수 없어 11월 확인값을 그대로 두었습니다.",
+        "en": "In-clinic pickup, 1 month (4 pens), tax included, consultation ¥0. Online consultation with delivery is drug cost + ¥2,500 (domestic shipping plus a Japanese/English prescription). Checked 14 Dec 2026: the official page is gone (404), so the price could not be re-verified and the November figures are kept."
       },
       "consultFee": 0,
       "consultNote": {
@@ -515,25 +519,27 @@
       "certFee": 0,
       "lang": {
         "ko": {
-          "level": "staff",
-          "label": "한국어 상담 스태프",
-          "detail": "한국어 대응 스태프가 매일 근무하며 예약·수령·배송을 한국어로 상담합니다(카카오톡 fontanaclinic). 한국에 있을 때 예약·상담도 가능하다고 공식 페이지에 안내되어 있습니다."
+          "level": "none",
+          "label": "한국어 안내 확인 안 됨",
+          "detail": "2026-12-14 확인 시 공식 한국어 안내 페이지와 마운자로 안내 페이지가 모두 404가 되었고 홈페이지에도 마운자로·한국어 안내가 없습니다. 가격·예약은 전화(092-753-5205)나 일본어 웹 예약으로 확인해야 합니다."
         },
         "en": {
           "level": "ja",
-          "label": "Korean-speaking staff (no English confirmed)",
-          "detail": "Korean-speaking staff are on duty every day and the Korean page covers booking, pickup and delivery. No English page or English-speaking staff were confirmed on the official site (2026-11); the in-clinic consultation is in Japanese, so bring a translation app or a Japanese-speaking companion."
+          "label": "Japanese only (Korean page removed)",
+          "detail": "On 14 Dec 2026 the official Korean page and the Mounjaro page both returned 404 and the homepage no longer lists Mounjaro or Korean support. Confirm handling and price by phone (092-753-5205) or through the Japanese web booking form."
         }
       },
       "tsushima": true,
       "notes": {
         "ko": [
+          "2026-12-14 확인: 공식 한국어·마운자로 페이지가 사라져(404) 가격을 다시 확인할 수 없습니다. 방문 전에 전화로 마운자로 취급·가격을 확인하세요.",
           "대마도(쓰시마) 숙소·야마토 운수 영업소로 냉장 배송 안내(공식 한국어 페이지, 보통 2~3일)",
           "대마도 방문 약 1주일 전까지 온라인 진료를 마치라고 안내",
           "이동용 보냉백·아이스팩 무료 제공",
           "숙소의 냉장 보관·대리 수령 가능 여부는 직접 확인 필요 · 클리닉은 수령·보관을 보증하지 않음"
         ],
         "en": [
+          "Checked 14 Dec 2026: the official Korean and Mounjaro pages are gone (404) and the price could not be re-verified. Call the clinic to confirm it still handles Mounjaro and at what price before visiting.",
           "Cold delivery to a Tsushima hotel or a Yamato Transport office, described on the official Korean page (usually 2–3 days)",
           "The clinic advises finishing the online consultation about one week before you reach Tsushima",
           "Travel cold bag and ice packs provided free",
@@ -598,8 +604,8 @@
       },
       "consultFee": 0,
       "consultNote": {
-        "ko": "진찰료·재진료·송료 무료 · 채혈 2,000엔(내원 필요)",
-        "en": "Consultation, follow-up and shipping free · blood test ¥2,000 (in clinic)"
+        "ko": "진찰료·재진료·송료 무료 · 채혈 2,200엔(내원 필요) — 12/14 확인 시 2,000엔에서 2,200엔으로 인상",
+        "en": "Consultation, follow-up and shipping free · blood test ¥2,200 (in clinic) — raised from ¥2,000 (checked 14 Dec 2026)"
       },
       "cancel": {
         "ko": "공식 페이지에 취소 수수료 별도 표기 확인되지 않음(예약 시 확인)",
@@ -633,7 +639,8 @@
           "Pens can be bought one at a time (1 week) · online consultation runs through a separate app",
           "Not prescribed under 20 years old or with a BMI below 18"
         ]
-      }
+      },
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "tsuwabuki_suita",

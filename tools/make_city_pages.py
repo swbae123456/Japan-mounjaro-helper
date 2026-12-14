@@ -712,6 +712,7 @@ def build_city(slug, lang):
 <link rel="preload" as="font" type="font/woff2" href="/Japan-mounjaro-helper/fonts/pretendard-qs.woff2" crossorigin>
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="shell">
