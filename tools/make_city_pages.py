@@ -390,6 +390,8 @@ details.more .addr{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-heigh
 .xt-all{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:#fff;font-size:11.5px;font-weight:800;color:var(--brand-2);letter-spacing:-.02em}
 .xt-all:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* 카드 2px 샴페인 골드 테두리 (#c9a24d) */
+.clinic{border:2px solid #c9a24d;box-shadow:0 2px 12px rgba(201,162,77,.16)}
 """
 
 SVG_PIN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
