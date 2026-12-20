@@ -91,8 +91,13 @@
  *      Pretendard 서브셋 fonts/pretendard-nav.woff2)으로 개편.
  * v46: 헤더 아래 중복 중간 큰 탭(.mid-tabs) 제거, 하단 탭바(.tabbar) 아이콘 24px·라벨 확대.
  * v47: 헤더 군더더기 제거 — 제목 아래 부제(#brandSub)와 왼쪽 '정보 도우미 · 알선 아님' 배지(#complianceBtn) 삭제.
+ * v48: A안 통합 브랜드 리뉴얼 — 상단 바에 ¥ JP-SAVE 브랜드 헤더 + KO/EN 토글 통합,
+ *      숏컷 타일을 #111 젯블랙 활성·#f4f4f6 기본 타일로 통일(마운자로 주사기·위스키
+ *      글렌캐런 잔 아이콘 확정), 무채색 에디토리얼 라이트 톤(배경 #f7f7f8·카드 #fff·
+ *      헤어라인 #e4e4e7·14px 라운드·블랙 활성 칩·로즈 포인트 #e11d48), 제휴 3버튼
+ *      화이트+헤어라인+로즈 도트, 하단 탭바 화이트 반투명+블랙 포인트 바. 바 높이 78→118px.
  */
-const VERSION = 'v47';
+const VERSION = 'v48';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
