@@ -89,8 +89,9 @@
  *      바 높이(--qs-h) 52→78px에 맞춰 아래 고정 헤더 top 오프셋도 같이 올림.
  * v45: 하단 5탭 내비게이션을 2안(듀오톤 채움 SVG 아이콘 + 상단 그라데이션 포인트 바 +
  *      Pretendard 서브셋 fonts/pretendard-nav.woff2)으로 개편.
+ * v46: 헤더 아래 중복 중간 큰 탭(.mid-tabs) 제거, 하단 탭바(.tabbar) 아이콘 24px·라벨 확대.
  */
-const VERSION = 'v45';
+const VERSION = 'v46';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
