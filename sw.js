@@ -90,8 +90,9 @@
  * v45: 하단 5탭 내비게이션을 2안(듀오톤 채움 SVG 아이콘 + 상단 그라데이션 포인트 바 +
  *      Pretendard 서브셋 fonts/pretendard-nav.woff2)으로 개편.
  * v46: 헤더 아래 중복 중간 큰 탭(.mid-tabs) 제거, 하단 탭바(.tabbar) 아이콘 24px·라벨 확대.
+ * v47: 헤더 군더더기 제거 — 제목 아래 부제(#brandSub)와 왼쪽 '정보 도우미 · 알선 아님' 배지(#complianceBtn) 삭제.
  */
-const VERSION = 'v46';
+const VERSION = 'v47';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
