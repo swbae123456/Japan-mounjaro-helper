@@ -87,8 +87,10 @@
  * v44: 상단 고정 퀵 스위처를 KREAM 숏컷 아이콘 타일(A안)로 개편 — 둥근 사각 타일(44px) +
  *      선명한 컬러 SVG 아이콘 5종(포켓몬은 빨강·흰색 포켓몬볼) + 아래 라벨, 5열 균등 그리드.
  *      바 높이(--qs-h) 52→78px에 맞춰 아래 고정 헤더 top 오프셋도 같이 올림.
+ * v45: 하단 5탭 내비게이션을 2안(듀오톤 채움 SVG 아이콘 + 상단 그라데이션 포인트 바 +
+ *      Pretendard 서브셋 fonts/pretendard-nav.woff2)으로 개편.
  */
-const VERSION = 'v44';
+const VERSION = 'v45';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
@@ -99,7 +101,8 @@ const PRECACHE = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './fonts/pretendard-qs.woff2'
+  './fonts/pretendard-qs.woff2',
+  './fonts/pretendard-nav.woff2'
 ];
 
 self.addEventListener('install', (event) => {
