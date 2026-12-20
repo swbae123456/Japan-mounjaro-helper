@@ -344,7 +344,7 @@ def main():
                 page.wait_for_timeout(600)
                 faq = page.evaluate(FAQ_JS, cfg['faq']) if cfg['faq'] else []
                 # 방문자 배지 숫자는 이 순간의 스냅숏일 뿐이므로 정적 HTML에는 남기지 않는다
-                page.evaluate("document.querySelectorAll('#visitBadge').forEach(function(e){e.hidden=true;e.textContent='';})")
+                page.evaluate("document.querySelectorAll('#visitBadge').forEach(function(e){e.hidden=true;});document.querySelectorAll('#visitText').forEach(function(e){e.textContent='';})")
                 en_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '') + cfg['slug'] + '/'
                 body_html = page.evaluate('document.body.innerHTML')
                 attrs = page.evaluate(

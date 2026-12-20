@@ -255,20 +255,12 @@
     backdrop-filter:saturate(160%) blur(12px);
     -webkit-backdrop-filter:saturate(160%) blur(12px);
     border-bottom:1px solid var(--line);
-    padding:13px 16px 10px;
+    padding:10px 16px 9px;
   }
-  .brand{display:flex;align-items:center;gap:11px}
-  .logo{
-    width:40px;height:40px;border-radius:13px;flex:0 0 auto;
-    background:var(--brand);
-    display:flex;align-items:center;justify-content:center;color:#fff;
-    box-shadow:0 3px 10px rgba(17,17,17,.22);
-  }
-  .brand-text{flex:1 1 auto;min-width:0}
-  .brand h1{font-size:17px;line-height:1.24;margin:0;letter-spacing:-.03em;font-weight:800}
-  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.015em}
-  html[lang="en"] .brand h1{font-size:15.5px;letter-spacing:-.035em}
-  html[lang="en"] .brand p{font-size:11px;letter-spacing:-.02em}
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .head-row h1{margin:0;min-width:0;font-size:18px;line-height:1.25;letter-spacing:-.03em;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[lang="en"] .head-row h1{font-size:16px;letter-spacing:-.032em}
+  @media (max-width:374px){html[lang="en"] .head-row h1{font-size:15px}}
 
   /* language switch */
   .lang-switch{
@@ -284,8 +276,6 @@
   .lang-btn.is-active{background:#fff;color:var(--brand-2);box-shadow:0 1px 4px rgba(17,17,17,.14)}
   .lang-btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 
-  .top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;flex-wrap:wrap;row-gap:6px}
-  .top-meta{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
   .compliance-pill{
     display:inline-flex;align-items:center;gap:5px;
     border:1px solid #e4e4e7;background:var(--brand-soft);color:var(--brand-2);
@@ -343,32 +333,26 @@
 
   /* ---------- hero summary ---------- */
   .hero{
-    background:linear-gradient(158deg,#111111 0%,#111111 46%,#111111 100%);
+    background:#ffffff;
+    border:1px solid #e4e4e7;
     border-radius:var(--radius);
     padding:17px 16px 15px;
-    color:#fff;
-    box-shadow:0 10px 26px rgba(17,17,17,.22);
+    color:#111111;
+    box-shadow:0 1px 2px rgba(17,17,17,.04);
     margin-bottom:12px;
   }
-  .hero-pill{
-    display:inline-flex;align-items:center;
-    background:rgba(255,255,255,.17);
-    border:1px solid rgba(255,255,255,.22);
-    color:#e4e4e7;font-size:11px;font-weight:700;letter-spacing:-.01em;
-    padding:5px 11px;border-radius:999px;line-height:1.1;
-  }
   .hero-title{
-    margin:10px 0 0;font-size:21px;line-height:1.28;letter-spacing:-.045em;font-weight:800;
-    color:#fff;
+    margin:0;font-size:21px;line-height:1.28;letter-spacing:-.045em;font-weight:800;
+    color:#111111;
   }
-  .hero-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.86);letter-spacing:-.015em}
+  .hero-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#71717a;letter-spacing:-.015em}
   .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
   .stat-tile{
-    background:#111111;border:1px solid rgba(255,255,255,.09);
+    background:#f4f4f6;border:1px solid #ececef;
     border-radius:13px;padding:9px 9px 10px;min-width:0;
   }
-  .stat-label{display:block;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;letter-spacing:-.01em}
-  .stat-value{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2}
+  .stat-label{display:block;font-size:10.5px;font-weight:600;color:#71717a;line-height:1.3;letter-spacing:-.01em}
+  .stat-value{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#111111;line-height:1.2}
   .panel-note{margin:0 0 12px;color:var(--muted);font-size:11.5px;line-height:1.6;padding:0 2px}
 
   /* ---------- chips ---------- */
@@ -845,7 +829,6 @@
   .divider{height:1px;background:var(--line);margin:14px 0}
   /* ==== A안 브랜드 통합 오버라이드 ==== */
 
-  .logo{background:#111111;border-color:#111111;box-shadow:0 3px 10px rgba(17,17,17,.14)}
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid #ececef;padding:3px;border-radius:999px}
   .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
   .lang-btn.is-active{background:#111111;color:#ffffff;box-shadow:none}
@@ -853,11 +836,10 @@
   .cur-switch{background:#f4f4f6;border-color:#ececef}
   .cur-btn.is-active{background:#ffffff;color:#111111;box-shadow:0 1px 3px rgba(17,17,17,.10)}
 
-  .hero{background:#111111;box-shadow:0 10px 26px rgba(17,17,17,.16)}
-  .hero-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#ffffff}
-  .hero-sub{color:rgba(255,255,255,.72)}
-  .stat-tile{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
-  .stat-label{color:#a1a1aa}
+  .hero{background:#ffffff;border:1px solid #e4e4e7;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+  .hero-sub{color:#71717a}
+  .stat-tile{background:#f4f4f6;border-color:#ececef}
+  .stat-label{color:#71717a}
   .switch span{background:#d4d4d8}
   .switch input:checked + span{background:#111111}
   .chip.is-active{background:#111111;border-color:#111111;color:#ffffff}
@@ -948,7 +930,7 @@
 
 <div class="shell">
   <nav class="qs-bar" aria-label="jpsave.com 사이트 이동" data-en-aria="jpsave.com site switcher">
-  <div class="brand-top"><a class="brand-home" href="https://jpsave.com/" aria-label="JP-SAVE 홈"><span class="brand-stamp" aria-hidden="true">¥</span><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="언어 / Language">
+  <div class="brand-top"><a class="brand-home" href="https://jpsave.com/" aria-label="JP-SAVE 홈" data-en-aria="JP-SAVE Home"><span class="brand-stamp" aria-hidden="true">¥</span><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="언어 / Language">
         <button type="button" class="lang-btn is-active" id="langKo" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
       </div></div>
@@ -971,26 +953,13 @@
   </div>
 </nav>
   <header class="app-header">
-    <div class="brand">
-      <div class="logo valid" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"></rect>
-          <path d="M12 8.2v7.6M8.2 12h7.6"></path>
+    <div class="head-row">
+      <h1 id="brandTitle" data-en="Japan Mounjaro Visit Helper">일본 마운자로 방문 도우미</h1>
+      <span class="visit-badge" id="visitBadge" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4"></circle><path d="M5.2 20c0-3.5 3-5.6 6.8-5.6s6.8 2.1 6.8 5.6"></path>
         </svg>
-      </div>
-      <div class="brand-text">
-        <h1 id="brandTitle" data-en="Japan Mounjaro Visit Helper">일본 마운자로 방문 도우미</h1>
-      </div>
-    </div>
-    <div class="top-row">
-      <span class="top-meta">
-        <span class="visit-badge" id="visitBadge" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.4"></circle><path d="M5.2 20c0-3.5 3-5.6 6.8-5.6s6.8 2.1 6.8 5.6"></path>
-          </svg>
-          <span id="visitText"></span>
-        </span>
-        <span class="verified-tag" data-en="Prices &amp; hours checked 2026-11">가격·시간 2026-11 확인</span>
+        <span id="visitText"></span>
       </span>
     </div>
   </header>
@@ -999,7 +968,6 @@
     <!-- ============ TAB 1: 클리닉 / Clinics ============ -->
     <section class="panel" id="panel-clinics" role="tabpanel" aria-labelledby="tab-clinics">
       <div class="hero" id="heroSummary">
-        <span class="hero-pill" data-en="Verified Nov 2026">2026-11 최신 확인</span>
         <h2 class="hero-title"><span id="heroCount">11</span><span data-en=" Japanese clinics compared">곳 한눈에 비교</span></h2>
         <p class="hero-sub" data-en="Official published prices only — no ads or brokerage">의료 알선·광고 없이 공식 홈페이지 공개가만 모았어요</p>
         <div class="hero-stats">
@@ -2221,7 +2189,8 @@
       return;
     }
     var label = $('visitText');
-    if (label) label.textContent = visitLabel();
+    if (!label) { label = document.createElement('span'); label.id = 'visitText'; badge.appendChild(label); }
+    label.textContent = visitLabel();
     var t = visitTitle();
     badge.setAttribute('title', t);
     badge.setAttribute('aria-label', t);
