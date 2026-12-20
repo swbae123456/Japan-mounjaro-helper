@@ -101,7 +101,7 @@
  * v50: 카드 테두리 2px 샴페인 골드(#c9a24d) — 히어로 요약 카드·클리닉/예약/반입 등
  *      메인 카드(제휴 카드 제외)와 도시 페이지 클리닉 카드에 적용. 검색창·칩·탭바는 헤어라인 유지.
  */
-const VERSION = 'v50';
+const VERSION = 'v51';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [

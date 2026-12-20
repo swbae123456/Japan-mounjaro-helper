@@ -22,7 +22,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://jpsave.com/Japan-mounjaro-helper'
-SITE = '일본 마운자로 방문 도우미'
+SITE = '일본 마운자로 절약 도우미'
 SITE_EN = 'Japan Mounjaro Visit Helper'
 OG_KO = ORIGIN + '/img/og/mounjaro-ko.png'
 OG_EN = ORIGIN + '/img/og/mounjaro-en.png'

@@ -51,7 +51,7 @@ PAGES = [
         'site_name': 'Japan Mounjaro Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Mounjaro Visit Helper',
-        'app_alt': '일본 마운자로 방문 도우미',
+        'app_alt': '일본 마운자로 절약 도우미',
         'app_desc': ('Self-pay prices published by 11 mounjaro clinics in Tokyo, Osaka, Fukuoka, Nagoya and '
                      'Sapporo, with consultation fees and booking routes, plus carry-on, duty-free and '
                      'Tsushima pickup preparation. Not a clinic broker, booking agent or medicine advert.'),
