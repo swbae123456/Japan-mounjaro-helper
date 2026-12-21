@@ -541,7 +541,7 @@ def json_ld(slug, lang, rows, meta, faqs):
         'name': meta['title'],
         'description': meta['desc'],
         'inLanguage': 'ko' if lang == 'ko' else 'en',
-        'dateModified': '2026-12-08',
+        'dateModified': '2026-12-21',
         'isPartOf': {'@type': 'WebSite', 'name': SITE if lang == 'ko' else SITE_EN, 'url': ORIGIN + '/'},
         'publisher': {'@type': 'Organization', 'name': 'jpsave.com', 'url': 'https://jpsave.com/'},
         'about': {'@type': 'Thing', 'name': 'Mounjaro (tirzepatide) self-pay clinics in Japan'},

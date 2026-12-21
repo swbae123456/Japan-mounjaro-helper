@@ -217,7 +217,7 @@ def build_ldjson(cfg, en_url: str, faq) -> str:
         graph[0]['publisher'] = {
             '@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'jpsave.com',
             'url': ORIGIN + '/', 'logo': ORIGIN + '/jpsave-logo.png',
-            'email': 'swbae123456@users.noreply.github.com',
+            'sameAs': 'https://github.com/swbae123456/Japan-mounjaro-helper',
         }
     else:
         graph[0].update({
@@ -334,6 +334,9 @@ def main():
                 ctx = browser.new_context(viewport={'width': 390, 'height': 844},
                                           device_scale_factor=2, is_mobile=True, has_touch=True,
                                           locale='en-US', timezone_id='Asia/Seoul')
+                # 광고 스크립트가 숨김 <ins>·iframe을 DOM에 주입해 정적 HTML에 남지 않도록 차단
+                ctx.route(re.compile(r'googlesyndication\.com|doubleclick\.net|googletagservices\.com|googleadservices\.com'),
+                          lambda route: route.abort())
                 page = ctx.new_page()
                 errs = []
                 page.on('console', lambda m, e=errs: e.append(m.text) if m.type == 'error' else None)
