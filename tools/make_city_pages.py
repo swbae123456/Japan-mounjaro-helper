@@ -637,6 +637,7 @@ def build_city(slug, lang):
         foot = (f'정보 도우미 · {VERIFIED} 확인 기준<br>의료기관 알선·예약 대행·의약품 광고가 아니며, '
                 f'처방 여부와 용량은 현지 의사 판단에 따릅니다.')
         foot_link = '개인정보처리방침 · 면책고지'
+        foot_extra = ' <a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · '
         crumb_home = 'jpsave.com'
         crumb_app = SITE
         lang_other_href = f'/Japan-mounjaro-helper/en/{slug}/'
@@ -676,6 +677,7 @@ def build_city(slug, lang):
         foot = (f'Informational helper · checked {VERIFIED}<br>Not medical brokerage, booking agency or prescription '
                 f'drug advertising. Prescription eligibility and dosage are decided solely by the doctor who sees you.')
         foot_link = 'Privacy policy & disclaimer'
+        foot_extra = ' <a href="/about/">About</a> · <a href="/terms/">Terms of use</a> · '
         crumb_home = 'jpsave.com'
         crumb_app = SITE_EN
         lang_other_href = f'/Japan-mounjaro-helper/{slug}/'
@@ -842,7 +844,7 @@ def build_city(slug, lang):
     <div class="row">{''.join(nav_items)}</div>
   </nav>
 
-{xtool}  <p class="foot">{foot}<br><a href="/privacy/">{esc(foot_link)}</a></p>
+{xtool}  <p class="foot">{foot}<br>{foot_extra}<a href="/privacy/">{esc(foot_link)}</a> · <a href="/guides/{'en/' if lang == 'en' else ''}">{'Guides' if lang == 'en' else '가이드'}</a></p>
 </main>
 </div>
 <script>
