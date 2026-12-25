@@ -1504,7 +1504,7 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     </section>
     <section class="cross-tools" aria-labelledby="crossTitle">
       <span class="cross-kicker" id="crossKicker" data-en="MORE JPSAVE TOOLS">MORE JPSAVE TOOLS</span>
-      <h2 class="cross-title" id="crossTitle" data-en="Other Japan travel helpers">Other Japan travel helpers</h2>
+      <h2 class="cross-title" id="crossTitle" data-en="Four more Japan travel helpers">Four more Japan travel helpers</h2>
       <div class="cross-list">
         <a class="cross-card" href="https://jpsave.com/shopping/en/">
           <img class="cross-ico" src="/img/icon-shopping-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
@@ -1521,8 +1521,13 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
           <span class="cross-tx"><b data-en="Pokémon card shops (23)">Pokémon card shops (23)</b><small data-en="set prices · PSA 10">set prices · PSA 10</small></span>
           <span class="cross-arw" aria-hidden="true">›</span>
         </a>
+        <a class="cross-card" href="https://jpsave.com/luxury/en/">
+          <img class="cross-ico" src="/img/nav/luxury.png" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en="Luxury, fashion &amp; watches (31)">Luxury, fashion &amp; watches (31)</b><small data-en="US$800 customs calculator · 15 stores">US$800 customs calculator · 15 stores</small></span>
+          <span class="cross-arw" aria-hidden="true">›</span>
+        </a>
       </div>
-      <a class="cross-all" href="https://jpsave.com/en/" data-en="jpsave.com home — all four tools →">jpsave.com home — all four tools →</a>
+      <a class="cross-all" href="https://jpsave.com/en/" data-en="jpsave.com home — all five tools →">jpsave.com home — all five tools →</a>
     </section>
   </main>
 
@@ -2369,8 +2374,8 @@ Name (katakana): ____  *I will bring my passport on the day.</div>
     var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
     location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
   }
-  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
-  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/guides/': 1 };
+  /* 영어 화면에서 사이트 안 상호 링크(홈·다섯 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/luxury/': 1, '/guides/': 1 };
   function localizeSiteLinks() {
     if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
     var as = document.querySelectorAll('a[href]'), host = location.hostname;

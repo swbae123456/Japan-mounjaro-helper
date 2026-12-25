@@ -118,8 +118,9 @@
  *      (마이리얼트립 마이링크 https://myrealt.rip/1L8OI89 · 사진 /shopping/img/prep/flight-tokyo.webp).
  * v64: 2026-12-25 클리닉 카드 11곳 상단 좌측 84×62 실사 썸네일(/Japan-mounjaro-helper/img/clinics/*.webp)
  *      + 푸터 사진 출처 1줄. 11장을 프리캐시에 추가.
+ * v65: 2026-12-26 크로스링크 '다른 도우미 4곳' + 명품·패션·시계(/luxury/) 카드 추가, 홈 링크 '다섯 도구 한눈에'.
  */
-const VERSION = 'v64';
+const VERSION = 'v65';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [

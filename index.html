@@ -1493,7 +1493,7 @@
     </section>
     <section class="cross-tools" aria-labelledby="crossTitle">
       <span class="cross-kicker" id="crossKicker" data-en="MORE JPSAVE TOOLS">다음에 도움이 되는 도구 · jpsave.com</span>
-      <h2 class="cross-title" id="crossTitle" data-en="Other Japan travel helpers">일본 여행 다른 도우미 3곳</h2>
+      <h2 class="cross-title" id="crossTitle" data-en="Four more Japan travel helpers">일본 여행 다른 도우미 4곳</h2>
       <div class="cross-list">
         <a class="cross-card" href="https://jpsave.com/shopping/">
           <img class="cross-ico" src="/img/icon-shopping-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
@@ -1510,8 +1510,13 @@
           <span class="cross-tx"><b data-en="Pokémon card shops (23)">포켓몬 카드숍 23곳</b><small data-en="set prices · PSA 10">팩별 시세 · PSA 10 비교</small></span>
           <span class="cross-arw" aria-hidden="true">&#8250;</span>
         </a>
+        <a class="cross-card" href="https://jpsave.com/luxury/">
+          <img class="cross-ico" src="/img/nav/luxury.png" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en="Luxury, fashion &amp; watches (31)">일본 명품·패션·시계 31종</b><small data-en="US$800 customs calculator · 15 stores">$800 관세 계산 · 매장 15곳</small></span>
+          <span class="cross-arw" aria-hidden="true">&#8250;</span>
+        </a>
       </div>
-      <a class="cross-all" href="https://jpsave.com/" data-en="jpsave.com home — all four tools →">jpsave.com 홈 — 네 도구 한눈에 보기 →</a>
+      <a class="cross-all" href="https://jpsave.com/" data-en="jpsave.com home — all five tools →">jpsave.com 홈 — 다섯 도구 한눈에 보기 →</a>
     </section>
   </main>
 
@@ -2358,8 +2363,8 @@
     var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
     location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
   }
-  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
-  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/guides/': 1 };
+  /* 영어 화면에서 사이트 안 상호 링크(홈·다섯 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/luxury/': 1, '/guides/': 1 };
   function localizeSiteLinks() {
     if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
     var as = document.querySelectorAll('a[href]'), host = location.hostname;
