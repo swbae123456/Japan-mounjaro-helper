@@ -114,8 +114,10 @@
  * v62: 2026-12-25 크림(KREAM)식 흰 배경 누끼 실물 숏컷 바(홈·쇼핑·마운자로·위스키·포켓몬·명품·시계
  *      6칸 + 활성 탭 골드 밑줄)와 A안 폰트(Pretendard Variable + Plus Jakarta Sans CDN)로 교체.
  *      공용 누끼 아이콘 /img/nav/*.png 6장을 프리캐시에 추가.
+ * v63: 2026-12-25 클리닉 첫 화면 제휴 3버튼 바(eSIM·철도·숙소)를 도쿄 최저가 항공권 1줄 실사 카드로 교체
+ *      (마이리얼트립 마이링크 https://myrealt.rip/1L8OI89 · 사진 /shopping/img/prep/flight-tokyo.webp).
  */
-const VERSION = 'v62';
+const VERSION = 'v63';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
