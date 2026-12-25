@@ -300,6 +300,17 @@ def serve(root: Path):
     # path in a throwaway directory: absolute asset paths then resolve exactly as live.
     mount = tempfile.mkdtemp(prefix='jmh-serve-')
     os.symlink(root, os.path.join(mount, 'Japan-mounjaro-helper'))
+    # 인피드 실사 카드 레일의 사진은 jpsave.com/shopping/img/prep/... 루트 절대경로를 쓰고,
+    # 상단 퀵 스위처 아이콘도 jpsave.com 루트의 공용 자산이다.
+    # 라이브에서는 jpsave.com 루트 저장소가 응답하므로, 로컬 프리렌더에서도 같은 경로가
+    # 풀리도록 형제 체크아웃(swbae123456-github-io)의 공용 폴더를 마운트에 연결한다.
+    for cand in (root.parent / 'swbae123456-github-io', root.parent.parent / 'projects' / 'swbae123456-github-io'):
+        if (cand / 'shopping' / 'img' / 'prep').is_dir():
+            for name in ('shopping', 'img', 'pokemon-cards'):
+                os.symlink(cand / name, os.path.join(mount, name))
+            if (cand / 'jpsave-logo.png').exists():
+                os.symlink(cand / 'jpsave-logo.png', os.path.join(mount, 'jpsave-logo.png'))
+            break
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=mount)
     httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
     httpd.daemon_threads = True

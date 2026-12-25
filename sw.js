@@ -109,8 +109,10 @@
  * v60: 2026-12-21 P0 정리 — 도시 가이드 JSON-LD dateModified 2026-12-21 갱신, 사이트맵
  *      lastmod·priority 정리, EN 정적 페이지에 섞여 있던 숨김 광고 DOM 잔여물 제거,
  *      EN 빌드 스크립트 광고 차단·연락처 정리.
+ * v61: 2026-12-25 클리닉 목록 5번째 카드 뒤 인피드 실사 사진 카드 레일(스카이라이너·eSIM·APA 신주쿠,
+ *      /shopping/img/prep/ 루트 절대경로) 추가 · 옛 제휴 박스 정리분 반영.
  */
-const VERSION = 'v60';
+const VERSION = 'v61';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
