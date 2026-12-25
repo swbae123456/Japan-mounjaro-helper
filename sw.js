@@ -116,8 +116,10 @@
  *      공용 누끼 아이콘 /img/nav/*.png 6장을 프리캐시에 추가.
  * v63: 2026-12-25 클리닉 첫 화면 제휴 3버튼 바(eSIM·철도·숙소)를 도쿄 최저가 항공권 1줄 실사 카드로 교체
  *      (마이리얼트립 마이링크 https://myrealt.rip/1L8OI89 · 사진 /shopping/img/prep/flight-tokyo.webp).
+ * v64: 2026-12-25 클리닉 카드 11곳 상단 좌측 84×62 실사 썸네일(/Japan-mounjaro-helper/img/clinics/*.webp)
+ *      + 푸터 사진 출처 1줄. 11장을 프리캐시에 추가.
  */
-const VERSION = 'v63';
+const VERSION = 'v64';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
@@ -135,7 +137,18 @@ const PRECACHE = [
   '/img/nav/mounjaro.png',
   '/img/nav/whisky.png',
   '/img/nav/pokemon.png',
-  '/img/nav/luxury.png'
+  '/img/nav/luxury.png',
+  './img/clinics/silk_kanda.webp',
+  './img/clinics/silk_shinjuku.webp',
+  './img/clinics/japannet_ginza.webp',
+  './img/clinics/modena_tenjin.webp',
+  './img/clinics/fontana_tenjin.webp',
+  './img/clinics/daibikai_shinsaibashi.webp',
+  './img/clinics/tsuwabuki_suita.webp',
+  './img/clinics/shinsen_shibuya.webp',
+  './img/clinics/light_osaka.webp',
+  './img/clinics/terrasse_nagoya.webp',
+  './img/clinics/clara_sapporo.webp'
 ];
 
 self.addEventListener('install', (event) => {

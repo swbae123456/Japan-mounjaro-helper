@@ -444,7 +444,9 @@
     box-shadow:var(--shadow);padding:15px;margin-bottom:12px;
   }
   .card h3{margin:0;font-size:16px;letter-spacing:-.03em;line-height:1.3;font-weight:800}
-  .card-head{display:flex;flex-direction:column;min-width:0}
+  .card-head{display:flex;flex-direction:row;align-items:flex-start;gap:11px;min-width:0}
+  .card-head-main{display:flex;flex-direction:column;flex:1;min-width:0}
+  .clinic-thumb{flex:0 0 84px;width:84px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #ece6d8;background:#f4f1ea;display:block}
   .card-badges{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px;order:-1}
   .card-head .clinic-name{order:0}
   .ja-name{margin:3px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:0;line-height:1.5;order:1}
@@ -823,6 +825,7 @@
   footer.app-foot{padding:10px 16px 18px;color:var(--muted);font-size:10.5px;line-height:1.6;text-align:center}
   footer.app-foot a{color:var(--brand-2)}
   footer.app-foot .foot-policy{margin-top:6px;font-size:11px;font-weight:700}
+  footer.app-foot .foot-src{margin-top:6px;font-size:10px;color:#a1a1aa}
   /* 방문자 수 배지 — GoatCounter 순 방문자 수 알약(데이터 로드 전·실패 시 숨김) */
   .visit-badge[hidden]{display:none}
   .visit-badge{
@@ -1562,6 +1565,8 @@
   <footer class="app-foot">
     <p id="footKo" data-lang-only="ko">정보 도우미 프로토타입 · 2026-11 확인 기준<br>의료기관 알선·예약 대행·의약품 광고가 아니며, 처방 여부와 용량은 현지 의사 판단에 따릅니다.</p>
     <p id="footEn" data-lang-only="en">Informational prototype · checked 2026-11<br>Not medical brokerage, booking agency or prescription drug advertising. Prescription eligibility and dosage are decided solely by the doctor who sees you in Japan.</p>
+    <p class="foot-src" data-lang-only="ko">사진 출처: 공식 클리닉 사이트 3장 · Google 지도 매장 리스팅 사진 8장</p>
+    <p class="foot-src" data-lang-only="en">Photo credits: 3 official clinic sites · 8 Google Maps business listing photos</p>
     <p class="foot-policy" data-lang-only="ko"><a href="/guides/">도시별 가이드 24페이지 (쇼핑·위스키·포켓몬)</a></p>
     <p class="foot-policy" data-lang-only="en"><a href="/guides/en/">All 24 city guides (shopping, whisky, cards)</a></p>
     <p class="foot-policy" data-lang-only="ko"><a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침 · 면책고지</a> · <a href="/guides/">가이드</a></p>
@@ -2523,6 +2528,8 @@
     var isLowest = (own25 !== null && min25 !== null && own25 === min25);
     return '<article class="card">'
       + '<div class="card-head">'
+      + '<img class="clinic-thumb" src="/Japan-mounjaro-helper/img/clinics/' + esc(c.id) + '.webp" alt="' + esc(txt(c.name)) + ' ' + L('외관 사진', 'exterior photo') + '" width="84" height="62" loading="lazy" decoding="async">'
+      + '<div class="card-head-main">'
       + '<h3 class="clinic-name">' + esc(txt(c.name)) + '</h3>'
       + '<p class="ja-name">' + esc(c.nameJa) + '</p>'
       + '<p class="clinic-sub">' + esc(txt(c.station)) + ' · ' + esc(txt(c.hours)) + '</p>'
@@ -2531,6 +2538,7 @@
       + langBadge(c)
       + (c.tsushima ? '<span class="badge warn">' + L('대마도 배송', 'Tsushima delivery') + '</span>' : '')
       + (isLowest ? '<span class="badge amber">' + L('2.5mg 공개 최소', 'Lowest listed 2.5mg') + '</span>' : '')
+      + '</div>'
       + '</div>'
       + '</div>'
       + '<div class="price-grid">' + priceTiles(c) + '</div>'
