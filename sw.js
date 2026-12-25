@@ -111,8 +111,11 @@
  *      EN 빌드 스크립트 광고 차단·연락처 정리.
  * v61: 2026-12-25 클리닉 목록 5번째 카드 뒤 인피드 실사 사진 카드 레일(스카이라이너·eSIM·APA 신주쿠,
  *      /shopping/img/prep/ 루트 절대경로) 추가 · 옛 제휴 박스 정리분 반영.
+ * v62: 2026-12-25 크림(KREAM)식 흰 배경 누끼 실물 숏컷 바(홈·쇼핑·마운자로·위스키·포켓몬·명품·시계
+ *      6칸 + 활성 탭 골드 밑줄)와 A안 폰트(Pretendard Variable + Plus Jakarta Sans CDN)로 교체.
+ *      공용 누끼 아이콘 /img/nav/*.png 6장을 프리캐시에 추가.
  */
-const VERSION = 'v61';
+const VERSION = 'v62';
 const CACHE = 'jmh-' + VERSION;
 
 const PRECACHE = [
@@ -124,7 +127,13 @@ const PRECACHE = [
   './icon-192.png',
   './icon-512.png',
   './fonts/pretendard-qs.woff2',
-  './fonts/pretendard-nav.woff2'
+  './fonts/pretendard-nav.woff2',
+  '/img/nav/home.png',
+  '/img/nav/shopping.png',
+  '/img/nav/mounjaro.png',
+  '/img/nav/whisky.png',
+  '/img/nav/pokemon.png',
+  '/img/nav/luxury.png'
 ];
 
 self.addEventListener('install', (event) => {

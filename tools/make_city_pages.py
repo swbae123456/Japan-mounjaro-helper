@@ -232,7 +232,8 @@ CSS = """
   --bg:#f7f7f8;--card:#fff;--ink:#111111;--ink-2:#3f3f46;--muted:#71717a;
   --line:#e4e4e7;--line-2:#f4f4f5;--brand:#111111;--brand-2:#111111;--brand-soft:#f4f4f5;--mint:#f4f4f5;
   --amber:#3f3f46;--radius:14px;--shadow:0 1px 2px rgba(17,17,17,.04);
-  --font:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,'Segoe UI',Roboto,sans-serif;
+  --font:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,sans-serif;
+  --num:'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -240,45 +241,44 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16p
 a{color:var(--brand-2);text-decoration:none}
 .shell{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:34px}
 @media(min-width:600px){body{background:#ececee}.shell{box-shadow:0 0 0 1px rgba(17,17,17,.05),0 18px 60px rgba(17,17,17,.12)}}
-  /* 상단 고정 브랜드 헤더 + 숏컷 타일 — A안 모던 에디토리얼 라이트 */
-  .qs-bar{
-    position:sticky;top:0;z-index:34;
-    background:#ffffff;
-    border-bottom:1px solid #ebebee;
-    padding:calc(10px + env(safe-area-inset-top)) 14px 9px;
-    font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
-  .brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
-  .brand-top .brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
-  .brand-top .brand-word{font-size:17px;font-weight:900;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
-  .brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
-  .qs-row{
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;
-  }
-  .qs-pill{
-    display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
-    padding:0;border:0;background:none;text-decoration:none;
-    font-family:inherit;font-size:11px;font-weight:600;line-height:13px;
-    letter-spacing:-.02em;color:#71717a;white-space:nowrap;
-    -webkit-tap-highlight-color:transparent;transition:color .15s;
-  }
-  .qs-ico{
-    width:42px;height:42px;border-radius:13px;flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;
-    background:#f4f4f6;border:1px solid rgba(0,0,0,.04);
-    transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;
-  }
-  .qs-ico svg{width:22px;height:22px;display:block}
-  .qs-lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .qs-pill:active .qs-ico{transform:scale(.94)}
-  .qs-pill:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
-  .qs-pill.is-active{color:#111111;font-weight:800}
-  .qs-pill.is-active .qs-ico{
-    background:#111111;border:1px solid #111111;
-    box-shadow:0 4px 12px rgba(0,0,0,.14);
-  }
+  /* 상단 고정 브랜드 헤더 + 크림식 누끼 숏컷 바 — A안 모던 에디토리얼 라이트 */
+.qs-bar{
+  position:sticky;top:0;z-index:34;
+  background:#ffffff;
+  border-bottom:1px solid #ebebee;
+  padding:calc(10px + env(safe-area-inset-top)) 0 0;
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+}
+.brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:480px;margin:0 auto 6px;padding:0 16px}
+.brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
+.brand-top .brand-logo{width:28px;height:28px;border-radius:50%%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
+.brand-top .brand-word{font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
+.brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
+.qs-row{
+  display:flex;align-items:flex-start;gap:0;max-width:480px;margin:0 auto;padding:0 2px 9px;
+}
+.qs-pill{
+  flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:0;border:0;background:none;text-decoration:none;position:relative;
+  font-family:inherit;font-size:11.5px;font-weight:500;line-height:14px;
+  letter-spacing:-.3px;color:#666666;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;transition:color .15s;
+}
+.qs-ico{
+  width:52px;height:52px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:transparent;border:0;border-radius:0;
+  transition:transform .12s;
+}
+.qs-ico img{display:block;width:100%%;height:100%%;object-fit:contain;background:#ffffff;border-radius:0}
+.qs-lblwrap{display:inline-flex;align-items:flex-start;gap:2px;max-width:100%%;min-width:0;margin-top:1px}
+.qs-lbl{display:block;max-width:100%%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%%;background:#e0354b;margin-top:2px}
+.qs-mark{display:block;width:16px;height:3px;border-radius:2px;background:transparent;margin-top:3px}
+.qs-pill:active .qs-ico{transform:scale(.94)}
+.qs-pill:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
+.qs-pill.is-active{color:#111111;font-weight:800}
+.qs-pill.is-active .qs-mark{background:#c9a24d}
 html[lang="en"] .brand h1{font-size:15.5px;letter-spacing:-.035em}
 .head{padding:13px 16px 10px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px}
@@ -287,7 +287,7 @@ html[lang="en"] .brand h1{font-size:15.5px;letter-spacing:-.035em}
 .brand h1{margin:0;font-size:16px;line-height:1.24;letter-spacing:-.03em;font-weight:800}
 .brand p{margin:2px 0 0;font-size:11px;color:var(--muted);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid #ececef;padding:3px;border-radius:999px}
-.lang-btn{border:0;font-family:var(--font);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;min-width:34px;text-align:center;line-height:1.1;text-decoration:none}
+.lang-btn{border:0;font-family:var(--num);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;min-width:34px;text-align:center;line-height:1.1;text-decoration:none}
 .lang-btn.is-active{background:#111111;color:#ffffff}
 .meta-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #e4e4e7;background:var(--brand-soft);color:var(--brand-2);font-size:10.5px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px}
@@ -303,7 +303,7 @@ main{padding:10px 14px 0}
 .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:7px 8px 8px;min-width:0}
 .stat span{display:block;font-size:10.5px;font-weight:600;color:#a1a1aa;line-height:1.3}
-.stat strong{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat strong{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums;font-family:var(--num)}
 .lead{margin:12px 2px 0;font-size:13px;line-height:1.72;color:var(--ink-2);letter-spacing:-.015em}
 .lead b{color:var(--ink)}
 .points{margin:8px 2px 0;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.45}
@@ -316,7 +316,7 @@ h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.
   opacity:0;transition:opacity .18s}
 .tbl-outer.can-more::after{opacity:1}
 .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;font-family:var(--num)}
 table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
 table.cmp thead th{font-size:10px;color:var(--muted);font-weight:700;background:#fafafa;position:sticky;top:0}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700;color:var(--ink);min-width:104px;box-shadow:1px 0 0 var(--line-2)}
@@ -421,12 +421,14 @@ QS_ICON_ON = {
 }
 
 QS_ITEMS = {
-    'ko': [('https://jpsave.com/', '🏠', '홈', ''), ('https://jpsave.com/shopping/', '🛒', '쇼핑', ''),
-           ('https://jpsave.com/Japan-mounjaro-helper/', '💉', '마운자로', 'on'),
-           ('https://jpsave.com/whisky/', '🥃', '위스키', ''), ('https://jpsave.com/pokemon-cards/', '🃏', '포켓몬', '')],
-    'en': [('https://jpsave.com/en/', '🏠', 'Home', ''), ('https://jpsave.com/shopping/en/', '🛒', 'Shop', ''),
-           ('https://jpsave.com/Japan-mounjaro-helper/en/', '💉', 'Mounjaro', 'on'),
-           ('https://jpsave.com/whisky/en/', '🥃', 'Whisky', ''), ('https://jpsave.com/pokemon-cards/en/', '🃏', 'Cards', '')],
+    'ko': [('https://jpsave.com/', 'home', '홈', ''), ('https://jpsave.com/shopping/', 'shopping', '쇼핑', ''),
+           ('https://jpsave.com/Japan-mounjaro-helper/', 'mounjaro', '마운자로', 'on'),
+           ('https://jpsave.com/whisky/', 'whisky', '위스키', ''), ('https://jpsave.com/pokemon-cards/', 'pokemon', '포켓몬', ''),
+           ('https://jpsave.com/luxury/', 'luxury', '명품·시계', '')],
+    'en': [('https://jpsave.com/en/', 'home', 'Home', ''), ('https://jpsave.com/shopping/en/', 'shopping', 'Shopping', ''),
+           ('https://jpsave.com/Japan-mounjaro-helper/en/', 'mounjaro', 'Mounjaro', 'on'),
+           ('https://jpsave.com/whisky/en/', 'whisky', 'Whisky', ''), ('https://jpsave.com/pokemon-cards/en/', 'pokemon', 'Pokémon', ''),
+           ('https://jpsave.com/luxury/en/', 'luxury', 'Luxury', '')],
 }
 
 
@@ -436,9 +438,13 @@ def qs_bar(lang, ko_url, en_url):
         on = state == 'on'
         cls = 'qs-pill is-active' if on else 'qs-pill'
         aria = ' aria-current="page"' if on else ''
-        svg = QS_ICON_ON[ico] if on else QS_ICON[ico]
-        pills.append(f'<a class="{cls}" href="{href}"{aria}><span class="qs-ico" aria-hidden="true">{svg}</span>'
-                     f'<span class="qs-lbl">{label}</span></a>')
+        img = ('<span class="qs-ico" aria-hidden="true"><img src="/img/nav/%s.png" alt="" width="52" height="52" '
+               'decoding="async"></span>' % ico)
+        dot = '<i class="qs-dot" aria-hidden="true"></i>' if ico == 'luxury' else ''
+        lbl = '<span class="qs-lblwrap"><span class="qs-lbl">%s</span>%s</span><i class="qs-mark" aria-hidden="true"></i>' % (label, dot)
+        inner = img + lbl
+        pills.append(f'<a class="{cls}" href="{href}"{aria}>{inner}</a>' if not on
+                     else f'<span class="{cls}"{aria}>{inner}</span>')
     aria = 'jpsave.com 사이트 이동' if lang == 'ko' else 'jpsave.com site switcher'
     home = '/en/' if lang == 'en' else '/'
     aria_home = 'Home' if lang == 'en' else '홈'
@@ -747,6 +753,11 @@ def build_city(slug, lang):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 {router}
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">

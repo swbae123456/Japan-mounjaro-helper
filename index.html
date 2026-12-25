@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
@@ -203,7 +208,7 @@
     --muted:#71717a;
     --line:#e4e4e7;
     --line-2:#f4f4f5;
-    --qs-h:118px;
+    --qs-h:129px;
     --brand:#111111;
     --brand-2:#111111;
     --brand-soft:#f4f4f5;
@@ -221,7 +226,8 @@
     --radius:14px;
     --radius-sm:10px;
     --shadow:0 1px 2px rgba(17,17,17,.04);
-    --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,'Segoe UI',Roboto,sans-serif;
+    --font:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,sans-serif;
+    --num:'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -268,7 +274,7 @@
     padding:3px;border-radius:999px;
   }
   .lang-btn{
-    border:0;background:transparent;font-family:var(--font);
+    border:0;background:transparent;font-family:var(--num);
     font-size:11.5px;font-weight:700;letter-spacing:-.01em;
     color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer;line-height:1.1;
     min-width:38px;
@@ -285,45 +291,44 @@
   }
   .compliance-pill:active{transform:scale(.98)}
   .verified-tag{font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
-    /* 상단 고정 브랜드 헤더 + 숏컷 타일 — A안 모던 에디토리얼 라이트 */
+    /* 상단 고정 브랜드 헤더 + 크림식 누끼 숏컷 바 — A안 모던 에디토리얼 라이트 */
   .qs-bar{
     position:sticky;top:0;z-index:34;
     background:#ffffff;
     border-bottom:1px solid #ebebee;
-    padding:calc(10px + env(safe-area-inset-top)) 14px 9px;
-    font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    padding:calc(10px + env(safe-area-inset-top)) 0 0;
+    font-family:var(--font);
     -webkit-font-smoothing:antialiased;
   }
-  .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
+  .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:480px;margin:0 auto 6px;padding:0 16px}
   .brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
   .brand-top .brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
-  .brand-top .brand-word{font-size:17px;font-weight:900;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
+  .brand-top .brand-word{font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
   .brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
   .qs-row{
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;
+    display:flex;align-items:flex-start;gap:0;max-width:480px;margin:0 auto;padding:0 2px 9px;
   }
   .qs-pill{
-    display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
-    padding:0;border:0;background:none;text-decoration:none;
-    font-family:inherit;font-size:11px;font-weight:600;line-height:13px;
-    letter-spacing:-.02em;color:#71717a;white-space:nowrap;
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
+    padding:0;border:0;background:none;text-decoration:none;position:relative;
+    font-family:inherit;font-size:11.5px;font-weight:500;line-height:14px;
+    letter-spacing:-.3px;color:#666666;white-space:nowrap;
     -webkit-tap-highlight-color:transparent;transition:color .15s;
   }
   .qs-ico{
-    width:42px;height:42px;border-radius:13px;flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;
-    background:#f4f4f6;border:1px solid rgba(0,0,0,.04);
-    transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;
+    width:52px;height:52px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:transparent;border:0;border-radius:0;
+    transition:transform .12s;
   }
-  .qs-ico svg{width:22px;height:22px;display:block}
+  .qs-ico img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;border-radius:0}
+  .qs-lblwrap{display:inline-flex;align-items:flex-start;gap:2px;max-width:100%;min-width:0;margin-top:1px}
   .qs-lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qs-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#e0354b;margin-top:2px}
+  .qs-mark{display:block;width:16px;height:3px;border-radius:2px;background:transparent;margin-top:3px}
   .qs-pill:active .qs-ico{transform:scale(.94)}
   .qs-pill:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
   .qs-pill.is-active{color:#111111;font-weight:800}
-  .qs-pill.is-active .qs-ico{
-    background:#111111;border:1px solid #111111;
-    box-shadow:0 4px 12px rgba(0,0,0,.14);
-  }
+  .qs-pill.is-active .qs-mark{background:#c9a24d}
 
   /* ---------- panels ---------- */
   main{padding:8px 14px 4px}
@@ -346,13 +351,14 @@
     color:#111111;
   }
   .hero-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#71717a;letter-spacing:-.015em}
+  #heroCount{font-family:var(--num);font-variant-numeric:tabular-nums}
   .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
   .stat-tile{
     background:#f4f4f6;border:1px solid #ececef;
     border-radius:13px;padding:9px 9px 10px;min-width:0;
   }
   .stat-label{display:block;font-size:10.5px;font-weight:600;color:#71717a;line-height:1.3;letter-spacing:-.01em}
-  .stat-value{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#111111;line-height:1.2}
+  .stat-value{display:block;margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#111111;line-height:1.2;font-family:var(--num);font-variant-numeric:tabular-nums}
   .panel-note{margin:0 0 12px;color:var(--muted);font-size:11.5px;line-height:1.6;padding:0 2px}
 
   /* ---------- chips ---------- */
@@ -418,7 +424,7 @@
   .dose-seg button.is-active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,17,17,.10)}
   .compare-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
   table.cmp-price{width:100%;border-collapse:collapse;font-size:11.5px}
-  table.cmp-price th,table.cmp-price td{padding:7px 6px;border-top:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums}
+  table.cmp-price th,table.cmp-price td{padding:7px 6px;border-top:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums;font-family:var(--num)}
   table.cmp-price th{font-size:10px;color:var(--muted);font-weight:700;background:#fafafa}
   table.cmp-price th:first-child,table.cmp-price td:first-child{text-align:left;font-weight:600;color:var(--ink);white-space:normal}
   table.cmp-price td:first-child small{display:block;font-weight:500;color:var(--muted);font-size:10px}
@@ -471,7 +477,7 @@
     padding:9px 9px 10px;min-width:0;
   }
   .pt-label{display:block;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.3;letter-spacing:-.02em}
-  .pt-value{display:block;margin-top:2px;font-size:16px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+  .pt-value{display:block;margin-top:2px;font-size:16px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .pt-sub{display:block;margin-top:2px;font-size:10px;color:var(--muted);line-height:1.35;letter-spacing:-.01em}
 
   .price-block{margin-top:12px;border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
@@ -483,7 +489,7 @@
   table.price th,table.price td{padding:6px 10px;text-align:right;border-top:1px solid var(--line-2)}
   table.price th:first-child,table.price td:first-child{text-align:left;font-weight:700;color:var(--ink)}
   table.price th{font-weight:600;color:var(--muted);font-size:10.5px;background:#fff}
-  table.price td{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  table.price td{font-variant-numeric:tabular-nums;color:var(--ink-2);font-family:var(--num)}
   table.price.cmp th,table.price.cmp td{font-size:11.5px;padding:8px 8px;vertical-align:top;line-height:1.55;text-align:left}
   table.price.cmp th:first-child,table.price.cmp td:first-child{white-space:nowrap;font-size:11px}
   .price-foot{padding:7px 10px;font-size:11px;color:var(--muted);border-top:1px solid var(--line-2);background:#fafafa;line-height:1.55}
@@ -576,7 +582,7 @@
   /* breakdown */
   .sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;font-size:13px;color:var(--ink-2);border-bottom:1px dashed var(--line-2)}
   .sum-row:last-of-type{border-bottom:0}
-  .sum-row strong{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+  .sum-row strong{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;font-family:var(--num)}
   .sum-row.grand{border-top:2px solid var(--ink);border-bottom:0;margin-top:6px;padding-top:10px;font-size:14px}
   .sum-row.grand strong{font-size:20px;letter-spacing:-.03em}
   .sum-row.krw strong{color:var(--brand-2);font-size:16px}
@@ -639,7 +645,7 @@
     -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
     border-top:1px solid #e4e4e7;
     padding:0 4px calc(12px + env(safe-area-inset-bottom));
-    font-family:'PretendardNav','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    font-family:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .tab{
@@ -830,7 +836,7 @@
   /* ==== A안 브랜드 통합 오버라이드 ==== */
 
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid #ececef;padding:3px;border-radius:999px}
-  .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+  .lang-btn{border:0;background:transparent;font-family:var(--num);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
   .lang-btn.is-active{background:#111111;color:#ffffff;box-shadow:none}
   .lang-btn:focus-visible{outline:2px solid #111111;outline-offset:1px}
   .cur-switch{background:#f4f4f6;border-color:#ececef}
@@ -951,26 +957,17 @@
 
 <div class="shell">
   <nav class="qs-bar" aria-label="jpsave.com 사이트 이동" data-en-aria="jpsave.com site switcher">
-  <div class="brand-top"><a class="brand-home" href="https://jpsave.com/" aria-label="JP-SAVE 홈" data-en-aria="JP-SAVE Home"><img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="언어 / Language">
+    <div class="brand-top"><a class="brand-home" href="https://jpsave.com/" aria-label="JP-SAVE 홈" data-en-aria="JP-SAVE Home"><img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="언어 / Language">
         <button type="button" class="lang-btn is-active" id="langKo" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
       </div></div>
   <div class="qs-row">
-    <a class="qs-pill" href="https://jpsave.com/" data-qs-href="https://jpsave.com/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fb923c" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/><path fill="#fed7aa" d="M10 15.5h4v6h-4z"/></svg></span><span class="qs-lbl" data-en="Home">홈</span>
-      </a>
-      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#60a5fa" d="M5 8h14l-1.2 12.2A1.5 1.5 0 0 1 16.3 21.5H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qs-lbl" data-en="Shop">쇼핑</span>
-      </a>
-      <span class="qs-pill is-active" aria-current="page">
-        <span class="qs-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m14.2 5.2 4.6 4.6-7.6 7.6a1.5 1.5 0 0 1-1.06.44H6.5v-3.64c0-.4.16-.78.44-1.06l7.26-7.94Z" fill="#10b981"/><path d="m16.5 3 4.5 4.5M18.8 5.2l-1.8 1.8M6.5 17.5 3 21" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round"/><path d="m11 9.5 2 2m-4.2.7 2 2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="qs-lbl" data-en="Mounjaro">마운자로</span>
-      </span>
-      <a class="qs-pill" href="https://jpsave.com/whisky/" data-qs-href="https://jpsave.com/whisky/">
-        <span class="qs-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 4.5h6l.8 5.2c.3 2-.8 4-2.8 4.6v3.7h2.5v1.5h-7V18H11v-3.7c-2-.6-3.1-2.6-2.8-4.6L9 4.5Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.4 10.5c0 1.8 1.4 3.3 3.6 3.3s3.6-1.5 3.6-3.3H8.4Z" fill="#f59e0b"/></svg></span><span class="qs-lbl" data-en="Whisky">위스키</span>
-      </a>
-      <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12a9.5 9.5 0 0 1 19 0z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12h19" stroke="#1e293b" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="#cbd5e1"/></svg></span><span class="qs-lbl" data-en="Cards">포켓몬</span>
-      </a>
+    <a class="qs-pill" href="https://jpsave.com/" data-qs-href="https://jpsave.com/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/home.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" data-en="Home">홈</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/shopping.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" data-en="Shopping">쇼핑</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <span class="qs-pill is-active" aria-current="page"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/mounjaro.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" data-en="Mounjaro">마운자로</span></span><i class="qs-mark" aria-hidden="true"></i></span>
+    <a class="qs-pill" href="https://jpsave.com/whisky/" data-qs-href="https://jpsave.com/whisky/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/whisky.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" data-en="Whisky">위스키</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/pokemon.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" data-en="Pokémon">포켓몬</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <a class="qs-pill" href="https://jpsave.com/luxury/" data-qs-href="https://jpsave.com/luxury/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/luxury.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" data-en="Luxury">명품·시계</span><i class="qs-dot" aria-hidden="true"></i></span><i class="qs-mark" aria-hidden="true"></i></a>
   </div>
 </nav>
   <header class="app-header">
