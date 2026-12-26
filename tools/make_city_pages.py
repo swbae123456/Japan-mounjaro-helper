@@ -61,13 +61,13 @@ CITIES = {
         'kicker_en': 'Kanda · Shinjuku · Ginza · Shibuya',
         'checks_ko': [
             '도쿄실크클리닉(간다·신주쿠)은 전날 20:00(JST) 이후 취소·변경이나 15분 이상 지각에 5,500엔이 붙습니다.',
-            '재팬넷클리닉은 일본 주소가 확인되지 않으면 영문 처방전(7,370엔)이 필수라, 비거주자는 초진료와 합쳐 11,000엔이 약값과 별도로 듭니다.',
+            '재팬넷클리닉은 일본 주소가 확인되지 않으면 영문 처방전(4,790엔)이 필수라, 비거주자는 초진료(4,790엔)와 합쳐 9,580엔이 약값과 별도로 듭니다.',
             '시부야 신센은 진찰료를 공식 페이지에 표기하지 않고 초회 카운셀링 뒤에 제안합니다.',
             '15mg은 도쿄실크클리닉 신주쿠점만 취급합니다(간다점은 취급 없음).',
         ],
         'checks_en': [
             'Tokyo Silk Clinic (Kanda and Shinjuku) charges ¥5,500 for a cancellation or change after 20:00 JST the day before, or for arriving more than 15 minutes late.',
-            'JapanNet Clinic requires an English prescription (¥7,370) when a Japanese address cannot be verified, so a non-resident pays ¥11,000 on top of the drug cost, including the first-visit fee.',
+            'JapanNet Clinic requires an English prescription (¥4,790) when a Japanese address cannot be verified, so a non-resident pays ¥9,580 on top of the drug cost, including the first-visit fee.',
             'Shibuya Shinsen does not list a consultation fee on its official page; a proposal follows the first counselling.',
             'Only the Shinjuku branch of Tokyo Silk Clinic stocks 15 mg (Kanda does not).',
         ],

@@ -127,7 +127,7 @@
         {
           "@type": "Question",
           "name": "공개가에 진찰료·초진비가 포함돼 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "클리닉 카드의 공개가는 약값(세금 포함·자유진료)이고, 진찰료는 클리닉마다 따로 붙습니다. 카드의 ‘진찰료’ 줄을 확인하세요. 도쿄실크클리닉: 처방 시 0엔 · 미처방 시 5,500엔 재팬넷클리닉: 초진 3,630엔 · 재진 1,500엔 모데나·폰타나·대미회·테라세·클라라: 진찰료 무료 표기 라이트클리닉: 무료이지만 ‘약제 처방만 받는 경우 복약 상담료 11,000엔(InBody 포함)’ 표기가 같은 페이지에 있음 시부야 신센: 공식 페이지에 진찰료 표기 없음(초회 카운셀링 후 제안) 그래서 ‘비용’ 탭에서 약값·진찰료·영문 증명서·기타를 합산해 비교하세요. 영문 증명서 비용은 클리닉 공개가를 직접 넣으면 됩니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "클리닉 카드의 공개가는 약값(세금 포함·자유진료)이고, 진찰료는 클리닉마다 따로 붙습니다. 카드의 ‘진찰료’ 줄을 확인하세요. 도쿄실크클리닉: 처방 시 0엔 · 미처방 시 5,500엔 재팬넷클리닉: 초진·재진 각 4,790엔 · 영문 처방전 4,790엔(비거주자 합계 9,580엔) 모데나·폰타나·대미회·테라세·클라라: 진찰료 무료 표기 라이트클리닉: 무료이지만 ‘약제 처방만 받는 경우 복약 상담료 11,000엔(InBody 포함)’ 표기가 같은 페이지에 있음 시부야 신센: 공식 페이지에 진찰료 표기 없음(초회 카운셀링 후 제안) 그래서 ‘비용’ 탭에서 약값·진찰료·영문 증명서·기타를 합산해 비교하세요. 영문 증명서 비용은 클리닉 공개가를 직접 넣으면 됩니다." }
         },
         {
           "@type": "Question",
@@ -1335,7 +1335,7 @@
         <div class="tip-card">
           <h4>Typical extras you may need to add</h4>
           <ul>
-            <li>First visit: some clinics charge a first-visit fee (for example ¥3,630 at JapanNet Ginza, already included above when that clinic is selected).</li>
+            <li>First visit: some clinics charge a first-visit fee (for example ¥4,790 at JapanNet Ginza, already included above when that clinic is selected).</li>
             <li>English prescription or certificate: often required for non-residents with no Japanese address (see each clinic's fee line).</li>
             <li>Hotel delivery: for example ¥3,300 at JapanNet Ginza, ¥2,500 with Fontana's online consultation.</li>
             <li>Cold bag: usually free for 3+ pens, around ¥220 for one or two pens.</li>
@@ -1735,7 +1735,7 @@
         q: '공개가에 진찰료·초진비가 포함돼 있나요?',
         body: '<p>클리닉 카드의 공개가는 <strong>약값</strong>(세금 포함·자유진료)이고, <strong>진찰료는 클리닉마다 따로</strong>'
         + ' 붙습니다. 카드의 ‘진찰료’ 줄을 확인하세요.</p><ul><li>도쿄실크클리닉: 처방 시 0엔 · 미처방 시 5,500엔</li><li>'
-        + '재팬넷클리닉: 초진 3,630엔 · 재진 1,500엔</li><li>모데나·폰타나·대미회·테라세·클라라: 진찰료 무료 표기</li><li>'
+        + '재팬넷클리닉: 초진·재진 각 4,790엔 · 영문 처방전 4,790엔(비거주자 합계 9,580엔)</li><li>모데나·폰타나·대미회·테라세·클라라: 진찰료 무료 표기</li><li>'
         + '라이트클리닉: 무료이지만 ‘약제 처방만 받는 경우 복약 상담료 11,000엔(InBody 포함)’ 표기가 같은 페이지에 있음</li><li>'
         + '시부야 신센: 공식 페이지에 진찰료 표기 없음(초회 카운셀링 후 제안)</li></ul><p>'
         + '그래서 ‘비용’ 탭에서 약값·진찰료·영문 증명서·기타를 합산해 비교하세요. 영문 증명서 비용은 클리닉 공개가를 직접 넣으면 됩니다.</p>'
@@ -1799,7 +1799,7 @@
         + ' (tax included, self-pay); the <strong>consultation fee is separate and differs by clinic</strong>'
         + '. Check the consultation line on each card.</p><ul><li>'
         + 'Tokyo Silk Clinic: ¥0 with a prescription, ¥5,500 without one</li><li>'
-        + 'Japan Net Clinic: ¥3,630 first visit, ¥1,500 follow-up</li><li>'
+        + 'Japan Net Clinic: ¥4,790 first visit and follow-up · ¥4,790 English prescription (¥9,580 total for a non-resident)</li><li>'
         + 'Modena, Fontana, Daibikai, Terrasse, Clara: no consultation fee listed</li><li>'
         + 'Light Clinic: free, but the same page lists an ¥11,000 medication-counselling fee (InBody included) for prescription-only visits</li>'
         + '<li>Shinsen Shibuya: no consultation fee on the official page — proposed after the first counselling</li></ul>'
@@ -3010,7 +3010,7 @@
 
     var notes = [];
     if (c) notes.push(L('진찰료: ', 'Consultation: ') + txt(c.consultNote));
-    if (c && c.id === 'japannet_ginza') notes.push(L('일본 주소가 확인되지 않으면 영문 처방전 7,370엔이 필수입니다.', 'Without a verifiable Japanese address the ¥7,370 English prescription is mandatory.'));
+    if (c && c.id === 'japannet_ginza') notes.push(L('일본 주소가 확인되지 않으면 영문 처방전 4,790엔이 필수입니다(초진료 포함 합계 9,580엔, 약값 별도).', 'Without a verifiable Japanese address the ¥4,790 English prescription is mandatory (¥9,580 including the first-visit fee; drug cost separate).'));
     if (c && c.id === 'tsuwabuki_suita') notes.push(L('표기 가격에 진찰료가 포함되어 있습니다.', 'The consultation fee is already included in the listed prices.'));
     if (c && c.id === 'fontana_tenjin') notes.push(L('대마도 수령이면 배송+일·영 처방전 2,500엔을 ‘기타 비용’에 넣어 계산하세요.', 'For Tsushima delivery add the ¥2,500 shipping and prescription fee under Other.'));
     if (c && c.id === 'japannet_ginza') notes.push(L('대마도(쓰시마) 수령이면 배송비 6,600엔(신청일 기준 10일 뒤부터 수령)을 ‘기타 비용’에 넣어 계산하세요.', 'For Tsushima delivery add the ¥6,600 shipping fee (pickup from 10 days after applying) under Other.'));
