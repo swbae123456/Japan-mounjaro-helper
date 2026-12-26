@@ -118,9 +118,9 @@ CITIES = {
             'For Tsushima delivery Fontana asks you to finish the online consultation about a week before you arrive; check yourself whether your lodging can refrigerate and receive the parcel.',
         ],
         'faq3_ko': ('후쿠오카에서 대마도로 배송받을 수 있나요?',
-                    '폰타나클리닉 텐진이 공식 한국어 페이지에서 대마도(쓰시마) 숙소나 야마토 운수 영업소로 냉장 배송(보통 2~3일)을 안내하고, 대마도 방문 약 1주일 전까지 온라인 진료를 마치라고 안내합니다. 숙소의 냉장 보관·대리 수령 가능 여부는 직접 확인해야 하고, 클리닉은 수령·보관을 보증하지 않습니다. 모데나클리닉은 대마도 배송을 안내하지 않습니다.'),
+                    '폰타나클리닉 텐진은 공식 한국어 페이지에서 대마도(쓰시마) 숙소나 야마토 운수 영업소로 냉장 배송(보통 2~3일)을 안내하고, 대마도 방문 약 1주일 전까지 온라인 진료를 마치라고 안내했습니다. 다만 2026-12-21 재확인 시 공식 한국어·마운자로 페이지가 404라 방문 전 전화로 마운자로 취급·가격을 확인해야 합니다. 숙소의 냉장 보관·대리 수령 가능 여부도 직접 확인하세요(클리닉은 보증하지 않음). 모데나클리닉은 대마도 배송을 안내하지 않습니다.'),
         'faq3_en': ('Can a Fukuoka clinic deliver to Tsushima?',
-                    "Fontana Clinic Tenjin describes chilled delivery (usually 2–3 days) to a Tsushima hotel or a Yamato Transport office on its official Korean page, and asks you to finish the online consultation about a week before you reach the island. Check yourself whether your lodging can refrigerate and receive the parcel; the clinic does not guarantee pickup or storage. Modena Clinic does not describe Tsushima delivery."),
+                    "Fontana Clinic Tenjin described chilled delivery (usually 2–3 days) to a Tsushima hotel or a Yamato Transport office on its official Korean page, and asked patients to finish the online consultation about a week before reaching the island. Re-checked on 21 Dec 2026, the official Korean and Mounjaro pages return 404, so confirm Mounjaro handling and price by phone before visiting. Check yourself whether your lodging can refrigerate and receive the parcel; the clinic does not guarantee pickup or storage. Modena Clinic does not describe Tsushima delivery."),
     },
 }
 
